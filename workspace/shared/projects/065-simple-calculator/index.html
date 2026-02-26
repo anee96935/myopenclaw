@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Simple Calculator</title>
+  <link rel="stylesheet" href="styles.css" />
+  <script defer src="script.js"></script>
+</head>
+<body>
+  <div class="orb orb--one" aria-hidden="true"></div>
+  <div class="orb orb--two" aria-hidden="true"></div>
+  <main class="calculator-app">
+    <header class="hero">
+      <p class="eyebrow">Project 065 · Basic Arithmetic</p>
+      <h1>Simple Calculator</h1>
+      <p class="lead">
+        Perform quick additions, subtractions, multiplications, and divisions with a clean, responsive interface
+        designed for every screen size.
+      </p>
+      <button type="button" class="cta-button" data-scroll-target="#calculator">Simple Calculator</button>
+    </header>
+
+    <section class="calculator" id="calculator" aria-label="Basic arithmetic calculator">
+      <div class="display" role="status" aria-live="polite">
+        <span class="display__expression" data-display-secondary>0</span>
+        <span class="display__value" data-display-primary>0</span>
+      </div>
+      <div class="divider" aria-hidden="true"></div>
+      <div class="controls" data-controls>
+        <button type="button" class="btn btn--action" data-action="clear-all">AC</button>
+        <button type="button" class="btn btn--action" data-action="clear-entry">C</button>
+        <button type="button" class="btn btn--action" data-action="sign">±</button>
+        <button type="button" class="btn btn--operator" data-operator="divide">÷</button>
+
+        <button type="button" class="btn" data-digit="7">7</button>
+        <button type="button" class="btn" data-digit="8">8</button>
+        <button type="button" class="btn" data-digit="9">9</button>
+        <button type="button" class="btn btn--operator" data-operator="multiply">×</button>
+
+        <button type="button" class="btn" data-digit="4">4</button>
+        <button type="button" class="btn" data-digit="5">5</button>
+        <button type="button" class="btn" data-digit="6">6</button>
+        <button type="button" class="btn btn--operator" data-operator="subtract">−</button>
+
+        <button type="button" class="btn" data-digit="1">1</button>
+        <button type="button" class="btn" data-digit="2">2</button>
+        <button type="button" class="btn" data-digit="3">3</button>
+        <button type="button" class="btn btn--operator" data-operator="add">+</button>
+
+        <button type="button" class="btn btn--span-2" data-digit="0">0</button>
+        <button type="button" class="btn" data-action="decimal">.</button>
+        <button type="button" class="btn btn--accent" data-action="evaluate">=</button>
+      </div>
+    </section>
+
+    <section class="tips" aria-label="Usage tips">
+      <h2>Designed for focus</h2>
+      <ul>
+        <li>Responsive grid adapts from phones to desktops without losing clarity.</li>
+        <li>Keyboard shortcuts mirror the buttons for faster entry.</li>
+        <li>Semantic HTML and aria-live regions keep the experience accessible.</li>
+      </ul>
+    </section>
+  </main>
+</body>
+</html>

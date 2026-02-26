@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Navigation Menu with Drop-down</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="page-wrapper">
+        <header class="site-header">
+            <nav class="nav" aria-label="Primary">
+                <div class="brand">
+                    <span class="brand__symbol" aria-hidden="true">◆</span>
+                    <div>
+                        <p class="brand__label">Nova Interface</p>
+                        <p class="brand__tagline">Fluid navigation at a glance</p>
+                    </div>
+                </div>
+                <button class="nav__toggle" aria-expanded="false" aria-controls="nav-menu" aria-label="Toggle navigation">
+                    <span class="nav__toggle-bar"></span>
+                    <span class="nav__toggle-bar"></span>
+                    <span class="nav__toggle-bar"></span>
+                </button>
+                <ul class="nav__list" id="nav-menu">
+                    <li><a href="#overview">Overview</a></li>
+                    <li><a href="#features">Features</a></li>
+                    <li class="nav__dropdown">
+                        <button class="nav__dropdown-trigger" aria-haspopup="true" aria-expanded="false">Menu</button>
+                        <ul class="nav__dropdown-list" role="menu">
+                            <li role="menuitem"><a href="#design">Design System</a></li>
+                            <li role="menuitem"><a href="#guides">Guides</a></li>
+                            <li role="menuitem"><a href="#support">Support</a></li>
+                        </ul>
+                    </li>
+                    <li><a href="#contact">Contact</a></li>
+                    <li>
+                        <a class="nav__cta" href="#start">Get Started</a>
+                    </li>
+                </ul>
+            </nav>
+            <section class="hero" id="overview">
+                <p class="eyebrow">Project 064 · Navigation Menu</p>
+                <h1>Create a navigation menu with a drop-down</h1>
+                <p class="hero__lead">A sleek, gradient-powered navigation bar that keeps essential links in reach. The dropdown reveals secondary destinations while maintaining a compact layout across every screen size.</p>
+                <div class="hero__actions">
+                    <a class="pill-btn" href="#features">Explore Features</a>
+                    <a class="pill-btn pill-btn--ghost" href="#start">Start Building</a>
+                </div>
+            </section>
+        </header>
+
+        <main>
+            <section class="section" id="features">
+                <div class="section__header">
+                    <h2>Why this navigation works</h2>
+                    <p>Designed with fluid gradients, subtle hover lifts, and intuitive dropdown behaviors, this menu adapts seamlessly to any layout.</p>
+                </div>
+                <div class="feature-grid">
+                    <article>
+                        <h3>Responsive Foundation</h3>
+                        <p>The navigation bar collapses gracefully into a toggle, ensuring the dropdown remains accessible on mobile devices.</p>
+                    </article>
+                    <article>
+                        <h3>Accessible Drop-down</h3>
+                        <p>Keyboard focus, ARIA attributes, and generous tap targets make the Menu drop-down usable for everyone.</p>
+                    </article>
+                    <article>
+                        <h3>Gradient Personality</h3>
+                        <p>Dual-tone gradients and a smooth lift animation give the call-to-action button a delightful, modern feel.</p>
+                    </article>
+                </div>
+            </section>
+
+            <section class="section" id="design">
+                <div class="section__header">
+                    <h2>Design System</h2>
+                    <p>Powered by CSS custom properties so you can remix colors and shadows without rewriting the whole stylesheet.</p>
+                </div>
+                <ul class="pill-list">
+                    <li>Custom property driven palette</li>
+                    <li>Smooth transitions</li>
+                    <li>Drop-shadow depth controls</li>
+                    <li>Fluid typography</li>
+                </ul>
+            </section>
+
+            <section class="section" id="guides">
+                <div class="section__header">
+                    <h2>Implementation Guides</h2>
+                    <p>Follow best practices around focus management, keyboard interactions, and scroll behavior for a polished experience.</p>
+                </div>
+                <div class="guide-cards">
+                    <article>
+                        <h3>Focus & Keyboard</h3>
+                        <p>Use the arrow keys to cycle links and press Enter to expand the Menu drop-down whenever needed.</p>
+                    </article>
+                    <article>
+                        <h3>Smooth Scrolling</h3>
+                        <p>Navigation links include built-in smooth scrolling, keeping context intact while exploring the page.</p>
+                    </article>
+                </div>
+            </section>
+
+            <section class="section" id="support">
+                <div class="section__header">
+                    <h2>Support</h2>
+                    <p>Questions about variants, states, or integration? The dropdown menu can expand to include quick links and live chat.</p>
+                </div>
+            </section>
+
+            <section class="section" id="contact">
+                <div class="section__header">
+                    <h2>Contact</h2>
+                    <p>Reach out to collaborate on navigation experiences that feel as good as they look.</p>
+                </div>
+            </section>
+
+            <section class="section" id="start">
+                <div class="section__header">
+                    <h2>Ready to get started?</h2>
+                    <p>Use this navigation template as your launchpad. Customize the gradient, tweak the drop-down, and keep building.</p>
+                </div>
+                <a class="pill-btn" href="#overview">Back to top</a>
+            </section>
+        </main>
+
+        <footer class="site-footer">
+            <p>Crafted by Nova Spark · 064-nav-dropdown</p>
+        </footer>
+    </div>
+
+    <script src="script.js" defer></script>
+</body>
+</html>

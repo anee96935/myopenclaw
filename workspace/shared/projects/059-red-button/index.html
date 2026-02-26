@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>059 Red Button</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+    <header class="site-header">
+        <div class="logo">059<span>Lab</span></div>
+        <nav class="primary-nav">
+            <button class="link-btn" data-scroll="hero">Home</button>
+            <button class="link-btn" data-scroll="details">Concept</button>
+            <button class="link-btn" data-scroll="cta">Try It</button>
+        </nav>
+    </header>
+
+    <main>
+        <section id="hero" class="section hero">
+            <div class="hero__content">
+                <p class="eyebrow">Slack DM request</p>
+                <h1>Create a Red Button Project</h1>
+                <p class="lead">
+                    Nova Spark delivers the dramatic "Red Button" experience Anil asked for—bold, centered, and ready to react.
+                    Tap to feel the gradient energy pop against the midnight backdrop.
+                </p>
+                <div class="actions">
+                    <button id="redButton" class="red-button" aria-describedby="buttonStatus">
+                        Red Button
+                        <span class="glare" aria-hidden="true"></span>
+                    </button>
+                    <button class="link-btn highlight" data-scroll="details">See how it works</button>
+                </div>
+                <p id="buttonStatus" class="status" role="status">Awaiting activation.</p>
+            </div>
+        </section>
+
+        <section id="details" class="section details">
+            <div class="card">
+                <h2>Design Principles</h2>
+                <ul>
+                    <li><strong>Gradient Heat:</strong> Orange-to-pink spectrum radiates urgency and delight.</li>
+                    <li><strong>Soft Glow:</strong> Drop shadows and a floating state create depth on the dark canvas.</li>
+                    <li><strong>Responsive Core:</strong> Layout snaps gracefully from widescreen to handheld.</li>
+                </ul>
+            </div>
+            <div class="card">
+                <h2>Interaction Notes</h2>
+                <p>The button tracks every press, updates a live counter, and logs to the console. Hover and focus states lift the control for a tactile feel, while subtle spark particles animate around the hero section.</p>
+                <div class="metrics">
+                    <div>
+                        <p class="metric-label">Presses</p>
+                        <p id="pressCount" class="metric-value">0</p>
+                    </div>
+                    <div>
+                        <p class="metric-label">Last action</p>
+                        <p id="lastAction" class="metric-value">—</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="cta" class="section cta">
+            <div class="cta__content">
+                <h2>Ready to Deploy?</h2>
+                <p>Drop this component into any launch sequence or Slack demo. The Red Button delivers instant drama wherever you embed it.</p>
+                <a class="link-btn highlight" href="#hero" data-scroll="hero">Reset Stage</a>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        Crafted by Nova Spark • Project 059-red-button
+    </footer>
+
+    <div class="particle-field" aria-hidden="true"></div>
+
+    <script src="script.js"></script>
+</body>
+</html>

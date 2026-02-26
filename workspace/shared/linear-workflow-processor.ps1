@@ -1,0 +1,73 @@
+# Linear Workflow Auto-Processor
+# Simple forward chain: Telegram → Coordinator → Planner → Coder → Analyst → Reviewer → User
+
+$queuePath = "C:\Users\ANIL\.openclaw\workspace\shared\queue.json"
+
+Write-Host "Starting Linear Workflow Processor..." -ForegroundColor Green
+Write-Host "Flow: Coordinator → Planner → Coder → Analyst → Reviewer → User" -ForegroundColor Yellow
+Write-Host ""
+
+while ($true) {
+    try {
+        if (Test-Path $queuePath) {
+            $queueContent = Get-Content $queuePath -Raw
+            if ($queueContent.Trim().Length -eq 0 -or $queueContent.Trim() -eq "{}") {
+                $queue = @()
+            } else {
+                $queue = $queueContent | ConvertFrom-Json
+                if ($queue -isnot [array]) {
+                    $queue = @($queue)
+                }
+            }
+            
+            # Find pending tasks for any agent
+            $pending = $queue | Where-Object {
+                $_.status -eq "pending" -and 
+                $_.to -in @("coordinator", "planner", "coder", "analyst", "reviewer")
+            } | Sort-Object timestamp | Select-Object -First 1
+            
+            if ($pending) {
+                $agent = $pending.to
+                $msg = $pending.content
+                $proj = $pending.project_id
+                $from = $pending.from
+                
+                Write-Host "[$(Get-Date -Format 'HH:mm:ss')] $from → $agent ($proj)" -ForegroundColor Cyan
+                
+                # Mark in-progress
+                foreach ($item in $queue) {
+                    if ($item.id -eq $pending.id) {
+                        $item.status = "in_progress"
+                    }
+                }
+                $queue | ConvertTo-Json -Depth 10 | Set-Content $queuePath
+                
+                # Call the agent
+                Write-Host "  Processing..." -ForegroundColor Yellow
+                $output = openclaw agent --agent $agent --message $msg --local --timeout 90 2>&1
+                
+                # Mark completed
+                $queue = Get-Content $queuePath -Raw | ConvertFrom-Json
+                if ($queue -isnot [array]) { $queue = @($queue) }
+                foreach ($item in $queue) {
+                    if ($item.id -eq $pending.id) {
+                        $item.status = "completed"
+                    }
+                }
+                $queue | ConvertTo-Json -Depth 10 | Set-Content $queuePath
+                
+                Write-Host "  ✓ $agent completed" -ForegroundColor Green
+                Write-Host ""
+                
+                Start-Sleep -Seconds 2
+            } else {
+                Start-Sleep -Seconds 5
+            }
+        } else {
+            Start-Sleep -Seconds 5
+        }
+    } catch {
+        Write-Host "[ERROR] $_" -ForegroundColor Red
+        Start-Sleep -Seconds 5
+    }
+}

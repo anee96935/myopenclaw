@@ -1,0 +1,16 @@
+# Review - 065-simple-calculator
+
+## Overall Rating (7/10)
+Well-structured calculator with solid display logic, sequential chaining, error handling, and keyboard parity for digits/operators. However, several requirements remain unmet (true backspace/delete behavior, explicit responsive/mobile layout adjustments, theme toggle, and documentation of the sequential evaluation model), so it should not ship yet.
+
+## What Was Built
+A single-page "Simple Calculator" experience featuring a hero intro, the calculator widget, and supporting tips. The calculator exposes AC/C, digit keys, decimal, sign toggle, four operators, and equals. JavaScript manages state (first operand, operator, waiting flag), formats outputs, guards against divide-by-zero, and wires up keyboard input for digits, operators, Enter, Escape, and Backspace. Styling delivers a glassy panel with gradient accents and reduced-motion support.
+
+## File-by-File Assessment
+- **requirements.md / plan.md** – Requirements describe a full calculator with chaining, keyboard input, responsive layout, error messaging, and an optional theme toggle. `plan.md`, however, still documents a gradient button demo, offering zero insight into the actual calculator flow or responsive strategy, which hurts maintainability.
+- **index.html** – Semantic structure, live-region display, and clearly labeled buttons make the UI accessible. Missing elements: there is no dedicated delete/backspace button even though the spec calls for it, and there is no theme toggle control. UI copy never informs users that chaining is evaluated sequentially (no operator precedence), so behavior might be surprising.
+- **styles.css** – Attractive, responsive-ish layout with CSS custom properties and a `prefers-reduced-motion` query. Yet the keypad remains a rigid 4-column grid even on narrow screens, so buttons shrink below the recommended 44px touch size; no alternate stacked layout is provided. Theme variables exist but there is no toggle or light variant. `@import` from Google Fonts lacks `font-display: swap` (minor) and there are no comments describing the responsive approach contrary to requirements.
+- **script.js** – Encapsulated logic with helper functions (`inputDigit`, `handleOperator`, `evaluate`) and keyboard listeners. Issues: Backspace triggers `clearEntry()` (full clear of current value) instead of deleting the last digit, so the required delete/backspace control is not satisfied. No function/comments document the sequential evaluation model, and the optional theme toggle is unimplemented. Aside from those gaps, divide-by-zero errors are surfaced as "Error"/message, but there’s no inline helper text telling users how to recover.
+
+## Final Verdict: NEEDS REVISION
+Before approval, add a real backspace/delete action (both button and keyboard) that removes the last character, implement a more thumb-friendly/mobile layout (or enforce min button sizes), expose the optional light/dark toggle using the existing CSS variables, and document the sequential evaluation behavior/responsive approach (plan or inline comments). Once these requirements are addressed, the calculator will meet the acceptance criteria.

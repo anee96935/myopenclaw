@@ -1,0 +1,914 @@
+﻿<!doctype html>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>OpenClaw — Agentic Task Dashboard</title>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg:        #0f0f11;
+    --surface:   #161619;
+    --surface2:  #1c1c21;
+    --surface3:  #222228;
+    --border:    rgba(255,255,255,0.07);
+    --border2:   rgba(255,255,255,0.12);
+    --txt:       #e4e4ec;
+    --txt2:      #8a8a9a;
+    --txt3:      #52525e;
+    --assigned:  #f59e0b;
+    --inprog:    #22c55e;
+    --review:    #a78bfa;
+    --done:      #14b8a6;
+    --inbox:     #60a5fa;
+    --waiting:   #fb923c;
+    --error:     #f87171;
+    --sidebar-w: 240px;
+    --card-r:    10px;
+    --col-w:     290px;
+  }
+
+  html, body { height: 100%; background: var(--bg); color: var(--txt);
+    font: 13px/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    overflow: hidden; }
+
+  /*  APP SHELL  */
+  .app { display: flex; height: 100vh; overflow: hidden; }
+
+  /* 
+     LEFT SIDEBAR — AGENTS
+   */
+  .sidebar {
+    width: var(--sidebar-w); flex-shrink: 0;
+    background: var(--surface);
+    border-right: 1px solid var(--border);
+    display: flex; flex-direction: column;
+    overflow: hidden;
+  }
+  .sidebar-head {
+    padding: 16px 14px 12px;
+    border-bottom: 1px solid var(--border);
+    flex-shrink: 0;
+  }
+  .sidebar-title {
+    font-size: 13px; font-weight: 700; color: var(--txt);
+    display: flex; align-items: center; gap: 8px; margin-bottom: 4px;
+  }
+  .sidebar-title .active-badge {
+    display: flex; align-items: center; gap: 4px;
+    background: rgba(34,197,94,0.12); border: 1px solid rgba(34,197,94,0.25);
+    border-radius: 20px; padding: 2px 8px;
+    font-size: 10px; font-weight: 700; color: var(--inprog);
+    margin-left: auto;
+  }
+  .sidebar-title .active-badge::before {
+    content: ''; width: 6px; height: 6px; border-radius: 50%;
+    background: var(--inprog); display: block;
+  }
+  .sidebar-total { font-size: 11px; color: var(--txt3); }
+
+  .agent-list { overflow-y: auto; flex: 1; padding: 8px 0;
+    scrollbar-width: thin; scrollbar-color: var(--border2) transparent; }
+
+  .agent-item {
+    display: flex; align-items: center; gap: 10px;
+    padding: 9px 14px; cursor: pointer; position: relative;
+    transition: background 0.12s;
+  }
+  .agent-item:hover { background: var(--surface2); }
+  .agent-item.active { background: var(--surface2); }
+  .agent-item.active::before {
+    content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 3px;
+    background: var(--inbox); border-radius: 0 3px 3px 0;
+  }
+
+  /* Avatar */
+  .agent-avatar {
+    width: 36px; height: 36px; flex-shrink: 0;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 24px; line-height: 1; position: relative;
+  }
+  .agent-avatar .status-dot {
+    position: absolute; bottom: -2px; right: -2px;
+    width: 9px; height: 9px; border-radius: 50%;
+    border: 2px solid var(--surface);
+  }
+  .status-dot.working { background: var(--inprog); }
+  .status-dot.idle    { background: var(--txt3); }
+
+  .agent-info { flex: 1; min-width: 0; }
+  .agent-name-row { display: flex; align-items: center; gap: 5px; }
+  .agent-name { font-size: 12px; font-weight: 600; color: var(--txt); }
+  .role-badge {
+    font-size: 9px; font-weight: 700; padding: 1px 5px;
+    border-radius: 4px; letter-spacing: 0.3px; flex-shrink: 0;
+  }
+  .role-lead { background: rgba(245,158,11,0.18); color: var(--assigned); border: 1px solid rgba(245,158,11,0.3); }
+  .role-spc  { background: rgba(96,165,250,0.15); color: var(--inbox);    border: 1px solid rgba(96,165,250,0.25); }
+  .role-int  { background: rgba(167,139,250,0.15);color: var(--review);   border: 1px solid rgba(167,139,250,0.25); }
+
+  .agent-role { font-size: 11px; color: var(--txt3); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .working-label {
+    font-size: 9px; font-weight: 700; color: var(--inprog);
+    letter-spacing: 0.4px;
+  }
+
+  /* 
+     RIGHT PANEL
+   */
+  .right { flex: 1; display: flex; flex-direction: column; overflow: hidden; }
+
+  /* HEADER */
+  .header {
+    flex-shrink: 0;
+    background: rgba(15,15,17,0.95);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+    padding: 0 20px;
+  }
+  .header-top {
+    display: flex; align-items: center; gap: 10px;
+    padding: 12px 0 9px;
+    border-bottom: 1px solid var(--border);
+  }
+  .header-top h1 {
+    font-size: 14px; font-weight: 700; color: var(--txt);
+    display: flex; align-items: center; gap: 8px;
+  }
+  .logo {
+    width: 22px; height: 22px; border-radius: 6px;
+    background: linear-gradient(135deg,#7c3aed,#2563eb);
+    display: inline-flex; align-items: center; justify-content: center;
+    font-size: 10px; font-weight: 800; color: #fff; flex-shrink: 0;
+  }
+  .h-sub { color: var(--txt2); font-size: 11px; }
+  .stat-pills { margin-left: auto; display: flex; gap: 8px; }
+  .stat-pill {
+    background: var(--surface2); border: 1px solid var(--border);
+    border-radius: 20px; padding: 3px 9px;
+    font-size: 11px; color: var(--txt2);
+    display: flex; align-items: center; gap: 4px;
+  }
+  .stat-pill .dot { width: 6px; height: 6px; border-radius: 50%; }
+
+  /* TABS */
+  .tabs { display: flex; gap: 2px; padding: 7px 0; overflow-x: auto; scrollbar-width: none; }
+  .tabs::-webkit-scrollbar { display: none; }
+  .tab {
+    display: flex; align-items: center; gap: 5px;
+    padding: 4px 11px; border-radius: 6px; cursor: pointer;
+    font-size: 12px; font-weight: 500; color: var(--txt2);
+    border: 1px solid transparent; white-space: nowrap;
+    transition: all 0.12s; user-select: none;
+  }
+  .tab:hover { background: var(--surface2); color: var(--txt); }
+  .tab.active { background: var(--surface2); border-color: var(--border2); color: var(--txt); }
+  .tab .tab-dot { width: 7px; height: 7px; border-radius: 50%; }
+  .tab .badge {
+    background: rgba(255,255,255,0.08); border-radius: 10px; padding: 1px 6px;
+    font-size: 11px; font-weight: 600; color: var(--txt2); min-width: 18px; text-align: center;
+  }
+  .tab.active .badge { background: rgba(255,255,255,0.13); color: var(--txt); }
+
+  /* SCROLLABLE CONTENT */
+  .content { flex: 1; overflow-y: auto; padding: 16px 20px 40px;
+    scrollbar-width: thin; scrollbar-color: var(--border2) transparent; }
+
+  /* STATS BAR */
+  .stats-bar { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 16px; }
+  .stat-card {
+    flex: 1; min-width: 120px;
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: var(--card-r); padding: 13px 15px;
+    position: relative; overflow: hidden;
+  }
+  .stat-card::before {
+    content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 4px;
+    border-radius: var(--card-r) 0 0 var(--card-r);
+  }
+  .s-assigned::before { background: var(--assigned); }
+  .s-inprog::before   { background: var(--inprog); }
+  .s-review::before   { background: var(--review); }
+  .s-done::before     { background: var(--done); }
+  .s-num  { font-size: 26px; font-weight: 800; line-height: 1; margin-bottom: 3px; }
+  .s-assigned .s-num { color: var(--assigned); }
+  .s-inprog   .s-num { color: var(--inprog); }
+  .s-review   .s-num { color: var(--review); }
+  .s-done     .s-num { color: var(--done); }
+  .s-label { font-size: 10px; color: var(--txt2); text-transform: uppercase; letter-spacing: 0.6px; }
+  .s-sub   { font-size: 10px; color: var(--txt3); margin-top: 2px; }
+
+  /* BOARD */
+  .board { display: flex; gap: 12px; align-items: flex-start; overflow-x: auto;
+    padding-bottom: 4px; scrollbar-width: thin; scrollbar-color: var(--border2) transparent; }
+  .column {
+    flex: 0 0 var(--col-w); min-width: var(--col-w);
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: 12px; display: flex; flex-direction: column;
+    max-height: calc(100vh - 300px);
+  }
+  .col-header {
+    display: flex; align-items: center; gap: 8px;
+    padding: 11px 13px 9px;
+    border-bottom: 1px solid var(--border);
+    background: var(--surface); border-radius: 12px 12px 0 0; flex-shrink: 0;
+  }
+  .col-dot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; }
+  .col-name { font-size: 11px; font-weight: 700; letter-spacing: 0.5px;
+    color: var(--txt); text-transform: uppercase; flex: 1; }
+  .col-count { border-radius: 10px; padding: 2px 8px; font-size: 11px; font-weight: 700; }
+
+  .col-assigned .col-dot   { background: var(--assigned); }
+  .col-inprog   .col-dot   { background: var(--inprog); }
+  .col-review   .col-dot   { background: var(--review); }
+  .col-done     .col-dot   { background: var(--done); }
+  .col-assigned .col-count { background: rgba(245,158,11,0.15); color: var(--assigned); }
+  .col-inprog   .col-count { background: rgba(34,197,94,0.15);  color: var(--inprog); }
+  .col-review   .col-count { background: rgba(167,139,250,0.15);color: var(--review); }
+  .col-done     .col-count { background: rgba(20,184,166,0.15); color: var(--done); }
+
+  .col-body { overflow-y: auto; padding: 9px 9px 12px;
+    display: flex; flex-direction: column; gap: 8px;
+    scrollbar-width: thin; scrollbar-color: var(--border) transparent; }
+
+  /* TASK CARD */
+  .task-card {
+    background: var(--surface2); border: 1px solid var(--border);
+    border-radius: var(--card-r);
+    padding: 11px 12px 10px 16px;
+    position: relative; cursor: pointer; overflow: hidden;
+    transition: border-color 0.15s, transform 0.1s, box-shadow 0.15s;
+  }
+  .task-card:hover {
+    border-color: var(--border2); transform: translateY(-1px);
+    box-shadow: 0 6px 24px rgba(0,0,0,0.4);
+  }
+  /* NOTATION LINE — colored left accent stripe */
+  .task-card::before {
+    content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 4px;
+    border-radius: var(--card-r) 0 0 var(--card-r); transition: width 0.15s;
+  }
+  .task-card:hover::before { width: 5px; }
+  .col-assigned .task-card::before { background: linear-gradient(180deg,var(--assigned),#d97706); }
+  .col-inprog   .task-card::before { background: linear-gradient(180deg,var(--inprog),#16a34a); }
+  .col-review   .task-card::before { background: linear-gradient(180deg,var(--review),#7c3aed); }
+  .col-done     .task-card::before { background: linear-gradient(180deg,var(--done),#0d9488); }
+
+  .card-priority-arrow {
+    position: absolute; top: 10px; right: 10px;
+    font-size: 11px; color: var(--txt3);
+  }
+  .card-priority-arrow.up { color: var(--assigned); }
+
+  .card-top { display: flex; align-items: flex-start; gap: 7px; margin-bottom: 5px; }
+  .card-id {
+    font-size: 10px; font-weight: 600; font-family: ui-monospace, monospace;
+    padding: 2px 5px; border-radius: 4px;
+    background: rgba(255,255,255,0.06); color: var(--txt3);
+    white-space: nowrap; flex-shrink: 0; margin-top: 1px;
+  }
+  .card-title { font-size: 13px; font-weight: 600; color: var(--txt); line-height: 1.3; flex: 1; padding-right: 12px; }
+  .card-desc {
+    font-size: 11px; color: var(--txt2); line-height: 1.4; margin-bottom: 8px;
+    display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+  }
+  /* Done cards — show full description, no line clamp, full auto height */
+  .col-done .task-card {
+    height: auto !important; min-height: auto; overflow: visible;
+  }
+  .col-done .card-desc {
+    display: block; -webkit-line-clamp: unset; -webkit-box-orient: unset;
+    overflow: visible; white-space: normal;
+  }
+
+  /* CARD FOOTER */
+  .card-footer { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+  .card-agent-row { display: flex; align-items: center; gap: 5px; }
+  .card-avatar {
+    width: 18px; height: 18px; flex-shrink: 0;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 14px; line-height: 1;
+    background: transparent;
+  }
+  .card-agent-name { font-size: 11px; color: var(--txt2); font-weight: 500; }
+  .card-time { font-size: 10px; color: var(--txt3); }
+
+  .tags { display: flex; gap: 4px; flex-wrap: wrap; margin-top: 6px; }
+  .tag {
+    font-size: 10px; padding: 1px 6px; border-radius: 4px;
+    background: rgba(255,255,255,0.05); border: 1px solid var(--border);
+    color: var(--txt3);
+  }
+
+  /* BADGES */
+  .badge {
+    display: inline-flex; align-items: center; gap: 3px;
+    font-size: 10px; font-weight: 600; padding: 2px 6px; border-radius: 5px;
+    border: 1px solid transparent; white-space: nowrap;
+  }
+  .badge-revision  { background: rgba(248,113,113,0.12); border-color: rgba(248,113,113,0.3);  color: #f87171; }
+  .badge-done      { background: rgba(20,184,166,0.12);  border-color: rgba(20,184,166,0.3);   color: var(--done); }
+  .badge-done-rev  { background: rgba(251,146,60,0.12);  border-color: rgba(251,146,60,0.3);   color: #fb923c; }
+  .badge-score     { background: rgba(167,139,250,0.12); border-color: rgba(167,139,250,0.25); color: #a78bfa; }
+  .badge-completed { background: rgba(20,184,166,0.12);  border-color: rgba(20,184,166,0.25);  color: var(--done); }
+  .badge-live      { background: rgba(34,197,94,0.15);   border-color: rgba(34,197,94,0.4);    color: var(--inprog); animation: pulse 2s infinite; }
+  .badge-high      { background: rgba(248,113,113,0.12); border-color: rgba(248,113,113,0.25); color: #f87171; }
+  .badge-medium    { background: rgba(251,146,60,0.12);  border-color: rgba(251,146,60,0.25);  color: #fb923c; }
+
+  @keyframes pulse { 0%,100%{opacity:1}50%{opacity:.5} }
+
+  /* SECTIONS */
+  .sections { display: flex; gap: 12px; margin-top: 16px; flex-wrap: wrap; }
+  .section-box { flex:1; min-width:260px; background:var(--surface); border:1px solid var(--border); border-radius:12px; overflow:hidden; }
+  .section-header {
+    display:flex; align-items:center; gap:8px; padding:10px 13px 9px;
+    border-bottom:1px solid var(--border);
+    font-size:11px; font-weight:700; color:var(--txt); text-transform:uppercase; letter-spacing:0.4px;
+  }
+  .sh-dot { width:7px; height:7px; border-radius:50%; }
+  .sh-count { margin-left:auto; background:rgba(255,255,255,0.07); border-radius:10px; padding:1px 7px; font-size:11px; color:var(--txt2); }
+
+  /* PIPELINE */
+  .pipeline-list { padding:10px 13px 13px; display:flex; flex-direction:column; gap:0; }
+  .pipe-item { display:flex; align-items:flex-start; gap:9px; padding:7px 0; position:relative; }
+  .pipe-item:not(:last-child)::after {
+    content:''; position:absolute; left:10px; top:24px; bottom:-7px; width:1px; background:var(--border2);
+  }
+  .pipe-dot-wrap {
+    width:20px; height:20px; border-radius:50%;
+    background:var(--surface2); border:1.5px solid var(--border2);
+    display:flex; align-items:center; justify-content:center;
+    flex-shrink:0; margin-top:1px; font-size:9px; font-weight:700;
+  }
+  .pipe-dot-wrap.ok { border-color:var(--done); background:rgba(20,184,166,0.15); color:var(--done); }
+  .pipe-body { flex:1; padding-left:8px; border-left:3px solid var(--border); }
+  .pipe-item.ok .pipe-body { border-left-color:rgba(20,184,166,0.4); }
+  .pipe-from { font-size:11px; font-weight:600; color:var(--txt2); }
+  .pipe-arrow { font-size:10px; color:var(--txt3); margin:0 2px; }
+  .pipe-to   { font-size:11px; font-weight:600; color:var(--txt); }
+  .pipe-content { font-size:11px; color:var(--txt2); margin-top:2px; line-height:1.4; }
+  .pipe-meta { display:flex; align-items:center; gap:6px; margin-top:3px; }
+  .pipe-time { font-size:10px; color:var(--txt3); }
+  .pipe-status { font-size:10px; font-weight:600; padding:1px 6px; border-radius:4px; }
+  .pipe-status.done { background:rgba(20,184,166,0.15); color:var(--done); }
+
+  /* CRON */
+  .cron-list { padding:10px 13px 13px; display:flex; flex-direction:column; gap:8px; }
+  .cron-item {
+    background:var(--surface2); border:1px solid var(--border);
+    border-radius:var(--card-r); padding:10px 12px 10px 15px;
+    position:relative; overflow:hidden;
+  }
+  .cron-item::before {
+    content:''; position:absolute; left:0; top:0; bottom:0; width:4px;
+    border-radius:var(--card-r) 0 0 var(--card-r);
+  }
+  .cron-item.state-ok::before    { background:var(--done); }
+  .cron-item.state-error::before { background:var(--error); }
+  .cron-name { font-size:12px; font-weight:600; color:var(--txt); margin-bottom:4px; }
+  .cron-meta { display:flex; align-items:center; gap:6px; flex-wrap:wrap; }
+  .cron-expr { font-size:10px; font-family:ui-monospace,monospace; color:var(--txt3); }
+  .badge-disabled { background:rgba(85,85,95,.2); border:1px solid rgba(85,85,95,.3); color:var(--txt3); }
+  .badge-error    { background:rgba(248,113,113,.12); border:1px solid rgba(248,113,113,.3); color:var(--error); }
+  .badge-ok       { background:rgba(20,184,166,.12); border:1px solid rgba(20,184,166,.25); color:var(--done); }
+
+  /* FILTER HIDING */
+  .board[data-filter="assigned"] .column:not(.col-assigned) { display:none; }
+  .board[data-filter="inprog"]   .column:not(.col-inprog)   { display:none; }
+  .board[data-filter="review"]   .column:not(.col-review)   { display:none; }
+  .board[data-filter="done"]     .column:not(.col-done)     { display:none; }
+  .board[data-filter="inbox"]    .column.col-done,
+  .board[data-filter="inbox"]    .column.col-review         { display:none; }
+
+  /* FOOTER */
+  .footer { flex-shrink:0; border-top:1px solid var(--border); padding:8px 20px;
+    display:flex; align-items:center; gap:8px; font-size:11px; color:var(--txt3); }
+  .ok  { color:#22c55e; }
+  .bad { color:#f87171; }
+
+  ::-webkit-scrollbar { width:5px; height:5px; }
+  ::-webkit-scrollbar-track { background:transparent; }
+  ::-webkit-scrollbar-thumb { background:rgba(255,255,255,0.07); border-radius:3px; }
+</style>
+
+<div class="app">
+
+  <!-- 
+       LEFT SIDEBAR — AGENTS
+   -->
+  <aside class="sidebar">
+    <div class="sidebar-head">
+      <div class="sidebar-title">
+        All Agents
+        <span class="active-badge">5 ACTIVE</span>
+      </div>
+      <div class="sidebar-total">6 total</div>
+    </div>
+
+    <div class="agent-list">
+
+      <!-- Main -->
+      <div class="agent-item active" onclick="filterByAgent('main')">
+        <div class="agent-avatar">
+          🦞
+          <span class="status-dot working"></span>
+        </div>
+        <div class="agent-info">
+          <div class="agent-name-row">
+            <span class="agent-name">Main</span>
+            <span class="role-badge role-lead">LEAD</span>
+          </div>
+          <div class="agent-role">Primary Interface</div>
+          <div class="working-label"> WORKING</div>
+        </div>
+      </div>
+
+      <!-- Coordinator -->
+      <div class="agent-item" onclick="filterByAgent('coordinator')">
+        <div class="agent-avatar">
+          🎯
+          <span class="status-dot working"></span>
+        </div>
+        <div class="agent-info">
+          <div class="agent-name-row">
+            <span class="agent-name">Orion Lead</span>
+            <span class="role-badge role-lead">LEAD</span>
+          </div>
+          <div class="agent-role">Coordinator</div>
+          <div class="working-label"> WORKING</div>
+        </div>
+      </div>
+
+      <!-- Planner -->
+      <div class="agent-item" onclick="filterByAgent('planner')">
+        <div class="agent-avatar">
+          ☀️
+          <span class="status-dot working"></span>
+        </div>
+        <div class="agent-info">
+          <div class="agent-name-row">
+            <span class="agent-name">Sunny Dawn</span>
+            <span class="role-badge role-spc">SPC</span>
+          </div>
+          <div class="agent-role">Planner</div>
+          <div class="working-label"> WORKING</div>
+        </div>
+      </div>
+
+      <!-- Coder -->
+      <div class="agent-item" onclick="filterByAgent('coder')">
+        <div class="agent-avatar">
+          🎨
+          <span class="status-dot working"></span>
+        </div>
+        <div class="agent-info">
+          <div class="agent-name-row">
+            <span class="agent-name">Nova Spark</span>
+            <span class="role-badge role-spc">SPC</span>
+          </div>
+          <div class="agent-role">Coder</div>
+          <div class="working-label"> WORKING</div>
+        </div>
+      </div>
+
+      <!-- Analyst -->
+      <div class="agent-item" onclick="filterByAgent('analyst')">
+        <div class="agent-avatar">
+          🔬
+          <span class="status-dot working"></span>
+        </div>
+        <div class="agent-info">
+          <div class="agent-name-row">
+            <span class="agent-name">Analyst</span>
+            <span class="role-badge role-spc">SPC</span>
+          </div>
+          <div class="agent-role">QA &amp; Analysis</div>
+          <div class="working-label"> WORKING</div>
+        </div>
+      </div>
+
+      <!-- Reviewer -->
+      <div class="agent-item" onclick="filterByAgent('reviewer')">
+        <div class="agent-avatar">
+          ✅
+          <span class="status-dot idle"></span>
+        </div>
+        <div class="agent-info">
+          <div class="agent-name-row">
+            <span class="agent-name">Reviewer</span>
+            <span class="role-badge role-int">INT</span>
+          </div>
+          <div class="agent-role">Code Review</div>
+          <div style="font-size:9px;color:var(--txt3);letter-spacing:.3px;"> IDLE</div>
+        </div>
+      </div>
+
+    </div><!-- /agent-list -->
+  </aside>
+
+  <!-- 
+       RIGHT PANEL
+   -->
+  <div class="right">
+
+    <!-- HEADER -->
+    <div class="header">
+      <div class="header-top">
+        <h1><span class="logo">OC</span>Agentic Task Dashboard</h1>
+        <span class="h-sub">workspace/shared/projects/</span>
+        <div class="stat-pills">
+          <div class="stat-pill"><span class="dot" style="background:var(--assigned)"></span>Assigned <b style="color:var(--txt)">2</b></div>
+          <div class="stat-pill"><span class="dot" style="background:var(--inprog)"></span>Active <b style="color:var(--txt)">1</b></div>
+          <div class="stat-pill"><span class="dot" style="background:var(--review)"></span>Review <b style="color:var(--txt)">1</b></div>
+          <div class="stat-pill"><span class="dot" style="background:var(--done)"></span>Done <b style="color:var(--txt)">6</b></div>
+        </div>
+      </div>
+      <div class="tabs" id="tabs">
+        <div class="tab active" data-filter="all">All <span class="badge">10</span></div>
+        <div class="tab" data-filter="inbox"><span class="tab-dot" style="background:var(--inbox)"></span>Inbox <span class="badge">1</span></div>
+        <div class="tab" data-filter="assigned"><span class="tab-dot" style="background:var(--assigned)"></span>Assigned <span class="badge">2</span></div>
+        <div class="tab" data-filter="inprog"><span class="tab-dot" style="background:var(--inprog)"></span>Active <span class="badge">1</span></div>
+        <div class="tab" data-filter="review"><span class="tab-dot" style="background:var(--review)"></span>Review <span class="badge">1</span></div>
+        <div class="tab" data-filter="done"><span class="tab-dot" style="background:var(--done)"></span>Done <span class="badge">6</span></div>
+        <div class="tab" data-filter="waiting"><span class="tab-dot" style="background:var(--waiting)"></span>Waiting <span class="badge">2</span></div>
+      </div>
+    </div>
+
+    <!-- SCROLLABLE CONTENT -->
+    <div class="content">
+
+      <!-- STATS BAR -->
+      <div class="stats-bar" id="stats-bar">
+        <div class="stat-card s-assigned"><div class="s-num">2</div><div class="s-label">Assigned</div><div class="s-sub">Awaiting pickup</div></div>
+        <div class="stat-card s-inprog"><div class="s-num">1</div><div class="s-label">In Progress</div><div class="s-sub">Active  board.json</div></div>
+        <div class="stat-card s-review"><div class="s-num">1</div><div class="s-label">Review</div><div class="s-sub">Needs revision  6.5/10</div></div>
+        <div class="stat-card s-done"><div class="s-num">6</div><div class="s-label">Done</div><div class="s-sub">Projects completed</div></div>
+      </div>
+
+      <!-- KANBAN BOARD -->
+      <div class="board" id="board" data-filter="all">
+
+        <!-- ASSIGNED -->
+        <div class="column col-assigned">
+          <div class="col-header">
+            <span class="col-dot"></span>
+            <span class="col-name">Assigned</span>
+            <span class="col-count" id="cnt-assigned">...</span>
+          </div>
+          <div class="col-body" id="col-assigned">
+          </div>
+        </div>
+
+        <!-- IN PROGRESS -->
+        <div class="column col-inprog">
+          <div class="col-header">
+            <span class="col-dot"></span>
+            <span class="col-name">In Progress</span>
+            <span class="col-count" id="cnt-inprog">...</span>
+          </div>
+          <div class="col-body" id="col-inprog">
+          </div>
+        </div>
+
+        <!-- REVIEW -->
+        <div class="column col-review">
+          <div class="col-header">
+            <span class="col-dot"></span>
+            <span class="col-name">Review</span>
+            <span class="col-count" id="cnt-review">...</span>
+          </div>
+          <div class="col-body" id="col-review">
+          </div>
+        </div>
+
+        <!-- DONE -->
+        <div class="column col-done">
+          <div class="col-header">
+            <span class="col-dot"></span>
+            <span class="col-name">Done</span>
+            <span class="col-count" id="cnt-done">...</span>
+          </div>
+          <div class="col-body" id="col-done">
+          </div>
+
+        </div>
+
+      </div><!-- /board -->
+
+      <!-- BOTTOM SECTIONS -->
+      <div class="sections" id="sections">
+
+        <!-- PIPELINE -->
+        <div class="section-box" id="section-pipeline">
+          <div class="section-header">
+            <span class="sh-dot" style="background:var(--done)"></span>
+            Agent Pipeline — #064 Nav Dropdown
+            <span class="sh-count">6 steps  all done</span>
+          </div>
+          <div class="pipeline-list">
+            <div class="pipe-item ok">
+              <div class="pipe-dot-wrap ok"></div>
+              <div class="pipe-body">
+                <div><span class="pipe-from">main</span><span class="pipe-arrow"></span><span class="pipe-to">coordinator</span></div>
+                <div class="pipe-content">User requests: Create a navigation menu with a drop-down.</div>
+                <div class="pipe-meta"><span class="pipe-time">2026-02-24  13:55 UTC</span><span class="pipe-status done">completed</span></div>
+              </div>
+            </div>
+            <div class="pipe-item ok">
+              <div class="pipe-dot-wrap ok"></div>
+              <div class="pipe-body">
+                <div><span class="pipe-from">coordinator</span><span class="pipe-arrow"></span><span class="pipe-to">planner</span></div>
+                <div class="pipe-content">Task delegated for requirements and planning phase.</div>
+                <div class="pipe-meta"><span class="pipe-time">2026-02-25  12:29 UTC</span><span class="pipe-status done">completed</span></div>
+              </div>
+            </div>
+            <div class="pipe-item ok">
+              <div class="pipe-dot-wrap ok"></div>
+              <div class="pipe-body">
+                <div><span class="pipe-from">planner</span><span class="pipe-arrow"></span><span class="pipe-to">coder</span></div>
+                <div class="pipe-content">Plan approved. Coder handed implementation spec.</div>
+                <div class="pipe-meta"><span class="pipe-time">2026-02-25  12:30 UTC</span><span class="pipe-status done">completed</span></div>
+              </div>
+            </div>
+            <div class="pipe-item ok">
+              <div class="pipe-dot-wrap ok"></div>
+              <div class="pipe-body">
+                <div><span class="pipe-from">coder</span><span class="pipe-arrow"></span><span class="pipe-to">analyst</span></div>
+                <div class="pipe-content">Code complete. Passed to analyst for QA scoring.</div>
+                <div class="pipe-meta"><span class="pipe-time">2026-02-25  12:31 UTC</span><span class="pipe-status done">completed</span></div>
+              </div>
+            </div>
+            <div class="pipe-item ok">
+              <div class="pipe-dot-wrap ok"></div>
+              <div class="pipe-body">
+                <div><span class="pipe-from">analyst</span><span class="pipe-arrow"></span><span class="pipe-to">reviewer</span></div>
+                <div class="pipe-content">Analysis complete — score 6.5/10. Escalated to reviewer.</div>
+                <div class="pipe-meta"><span class="pipe-time">2026-02-25  12:32 UTC</span><span class="pipe-status done">completed</span></div>
+              </div>
+            </div>
+            <div class="pipe-item ok">
+              <div class="pipe-dot-wrap ok"></div>
+              <div class="pipe-body">
+                <div><span class="pipe-from">reviewer</span><span class="pipe-arrow"></span><span class="pipe-to">main</span></div>
+                <div class="pipe-content">Project 064-nav-dropdown done. Verdict: NEEDS REVISION. All 5 agents finished.</div>
+                <div class="pipe-meta"><span class="pipe-time">2026-02-25  12:33 UTC</span><span class="pipe-status done">completed</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- CRON -->
+        <div class="section-box" id="section-cron">
+          <div class="section-header">
+            <span class="sh-dot" style="background:var(--waiting)"></span>
+            Scheduled Cron Jobs
+            <span class="sh-count">2 jobs  disabled</span>
+          </div>
+          <div class="cron-list">
+            <div class="cron-item state-ok">
+              <div class="cron-name">Evening Greeting — 5 PM IST</div>
+              <div class="cron-meta">
+                <span class="cron-expr">0 17 * * * (Asia/Kolkata)</span>
+                <span class="badge badge-disabled">Disabled</span>
+                <span class="badge badge-ok">Last: OK</span>
+              </div>
+            </div>
+            <div class="cron-item state-error">
+              <div class="cron-name">Evening Tech News — 9 PM IST</div>
+              <div class="cron-meta">
+                <span class="cron-expr">0 21 * * * (Asia/Kolkata)</span>
+                <span class="badge badge-disabled">Disabled</span>
+                <span class="badge badge-error">Last: Timed Out</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div><!-- /sections -->
+    </div><!-- /content -->
+
+    <!-- FOOTER -->
+    <div class="footer">
+      <span>OpenClaw Bridge:</span>
+      <span id="bridge-status">checking</span>
+      <span style="margin-left:auto;color:var(--txt3)">workspace/shared/projects/  Feb 25 2026</span>
+    </div>
+
+  </div><!-- /right -->
+</div><!-- /app -->
+
+<script>
+/* ── DYNAMIC BOARD LOADER ─────────────────────────────────── */
+const AGENT_MAP = {
+  planner:     { emoji: '☀️',  name: 'Sunny Dawn'  },
+  reviewer:    { emoji: '✅',  name: 'Reviewer'    },
+  coordinator: { emoji: '🎯', name: 'Orion Lead'  },
+  coder:       { emoji: '🎨', name: 'Nova Spark'  },
+  analyst:     { emoji: '🔬', name: 'Analyst'     },
+  main:        { emoji: '🦞', name: 'Main'         },
+};
+
+function makeCard(opts) {
+  const ag  = AGENT_MAP[opts.agent] || { emoji: '🤖', name: opts.agent || 'Agent' };
+  const pri = opts.colType === 'done'
+    ? '<span class="card-priority-arrow" style="color:var(--done);font-size:14px;">&#x2713;</span>'
+    : '<span class="card-priority-arrow up"></span>';
+  // Badge per column type
+  let badge = '';
+  if (opts.colType === 'inprog') {
+    badge = '<span class="badge badge-live">&#x25CF; LIVE</span>';
+  } else if (opts.colType === 'done') {
+    if (opts.needsRevision && opts.score)
+      badge = `<span class="badge badge-done-rev">&#x2713; ${opts.score}/10 &middot; Revised</span>`;
+    else if (opts.score)
+      badge = `<span class="badge badge-done">&#x2713; ${opts.score}/10</span>`;
+    else
+      badge = '<span class="badge badge-done">&#x2713; DONE</span>';
+  } else if (opts.score) {
+    badge = `<span class="badge badge-score">${opts.score}/10</span>`;
+  } else if (opts.date) {
+    badge = `<span class="card-time">${opts.date}</span>`;
+  }
+  const tagHTML = (opts.tags||[]).map(t => `<span class="tag">${t}</span>`).join('');
+  return `<div class="task-card" data-agent="${opts.agent||''}">
+  ${pri}<div class="card-top"><span class="card-id">#${opts.num}</span><span class="card-title">${opts.title}</span></div>
+  <div class="card-desc">${opts.desc}</div>
+  <div class="card-footer">
+    <div class="card-agent-row"><div class="card-avatar">${ag.emoji}</div><span class="card-agent-name">${ag.name}</span></div>
+    ${badge}
+  </div>
+  ${tagHTML ? `<div class="tags">${tagHTML}</div>` : ''}
+</div>`;
+}
+
+async function loadBoard() {
+  try {
+    const [bRes, pRes] = await Promise.all([fetch('/api/board'), fetch('/api/projects')]);
+    const boardData    = await bRes.json();
+    const projects     = await pRes.json();
+
+    const cols = { assigned: [], inprog: [], review: [], done: [] };
+
+    /* board.json → in_progress */
+    (boardData.in_progress || []).forEach(t => {
+      const m   = t.task_id.match(/^(\d+)-(.+)$/);
+      const num  = m ? m[1] : t.task_id.replace(/\D/g,'').slice(0,3).padStart(3,'0');
+      const slug = m ? m[2] : t.task_id;
+      cols.inprog.push({ num, title: t.title || slug.replace(/-/g,' '), desc: 'Active on board. Agent working now.', agent: t.current_agent || 'planner', colType:'inprog', tags: slug.split('-').slice(0,3) });
+    });
+
+    /* board.json → backlog → assigned */
+    (boardData.backlog || []).forEach(t => {
+      const m   = t.task_id.match(/^(\d+)-(.+)$/);
+      const num  = m ? m[1] : t.task_id.replace(/\D/g,'').slice(0,3).padStart(3,'0');
+      const slug = m ? m[2] : t.task_id;
+      cols.assigned.push({ num, title: t.title || slug.replace(/-/g,' '), desc: 'Queued and waiting for agent pickup.', agent: t.current_agent || 'planner', colType:'assigned', tags: slug.split('-').slice(0,3) });
+    });
+
+    /* board.json → done */
+    (boardData.done || []).forEach(t => {
+      const m   = t.task_id.match(/^(\d+)-(.+)$/);
+      const num  = m ? m[1] : t.task_id.replace(/\D/g,'').slice(0,3).padStart(3,'0');
+      const slug = m ? m[2] : t.task_id;
+      cols.done.push({ num, title: t.title || slug.replace(/-/g,' '), desc: 'Completed.', agent: t.current_agent || 'reviewer', colType:'done', tags: slug.split('-').slice(0,3) });
+    });
+
+    /* projects dir — skip anything already in in_progress by project num */
+    const inProgNums = new Set((boardData.in_progress||[]).map(t => { const m = t.task_id.match(/^(\d+)/); return m ? m[1] : null; }).filter(Boolean));
+
+    projects.forEach(p => {
+      if (inProgNums.has(p.num)) return;
+
+      // pipelineDone = reviewer sent completion message to main (queue.json type:completion)
+      // hasReview    = review.md exists (reviewer agent ran)
+      // Both mean the pipeline is DONE. "Needs Revision" is a code quality note, not a blocker.
+      const pipelineDone = p.pipelineDone || p.approved || (p.hasReview && p.needsRevision);
+
+      if (pipelineDone) {
+        // Pipeline complete → Done column. Show revision badge as info.
+        cols.done.push({ num: p.num, title: p.title, desc: p.needsRevision ? `Pipeline complete. Reviewer scored ${p.score}/10 — revision recommended.` : 'All artifacts delivered. Reviewer approved.', agent: 'reviewer', colType:'done', score: p.score, needsRevision: p.needsRevision, tags: p.tags });
+      } else if (p.hasReview && !p.approved) {
+        // Has review but no completion signal and not approved — edge case, treat as review
+        cols.review.push({ num: p.num, title: p.title, desc: `Reviewer assessment complete. Score: ${p.score}/10.`, agent: 'reviewer', colType:'review', score: p.score, needsRevision: p.needsRevision, tags: p.tags });
+      } else {
+        cols.assigned.push({ num: p.num, title: p.title, desc: 'Project created. Awaiting pipeline assignment.', agent: 'planner', colType:'assigned', tags: p.tags });
+      }
+    });
+
+    /* sort columns by num descending so newest appear first */
+    Object.keys(cols).forEach(k => cols[k].sort((a,b) => parseInt(b.num||0) - parseInt(a.num||0)));
+
+    /* render */
+    ['assigned','inprog','review','done'].forEach(col => {
+      const el  = document.getElementById('col-' + col);
+      const cnt = document.getElementById('cnt-' + col);
+      if (!el) return;
+      cnt && (cnt.textContent = cols[col].length);
+      el.innerHTML = cols[col].length
+        ? cols[col].map(makeCard).join('')
+        : '<div style="color:var(--txt3);font-size:12px;padding:20px 8px;text-align:center;letter-spacing:.3px;">NO TASKS</div>';
+      el.querySelectorAll('.task-card').forEach(attachCardClick);
+    });
+
+    /* update stats bar numbers */
+    const sNums = document.querySelectorAll('.s-num');
+    if (sNums[0]) sNums[0].textContent = cols.assigned.length;
+    if (sNums[1]) sNums[1].textContent = cols.inprog.length;
+    if (sNums[2]) sNums[2].textContent = cols.review.length;
+    if (sNums[3]) sNums[3].textContent = cols.done.length;
+
+    /* update stat-pills in header */
+    const pills = document.querySelectorAll('.stat-pill b');
+    if (pills[0]) pills[0].textContent = cols.assigned.length;
+    if (pills[1]) pills[1].textContent = cols.inprog.length;
+    if (pills[2]) pills[2].textContent = cols.review.length;
+    if (pills[3]) pills[3].textContent = cols.done.length;
+
+  } catch(e) { console.error('[loadBoard]', e); }
+}
+
+function attachCardClick(card) {
+  card.addEventListener('click', () => {
+    const id    = card.querySelector('.card-id')?.textContent ?? '';
+    const title = card.querySelector('.card-title')?.textContent ?? '';
+    if (typeof window.openclawSendUserAction === 'function') {
+      window.openclawSendUserAction({ name:'task-select', surfaceId:'main', sourceComponentId:'dashboard.task'+id, context:{ taskId:id, title, t:Date.now() } });
+    }
+  });
+}
+
+/* Load now + refresh every 30 s */
+loadBoard();
+setInterval(loadBoard, 30000);
+
+/* ── UI SHELL ─────────────────────────────────────────────── */
+(() => {
+  /* FILTER TABS */
+  const board    = document.getElementById('board');
+  const statsBar = document.getElementById('stats-bar');
+  const pipeline = document.getElementById('section-pipeline');
+  const cronSec  = document.getElementById('section-cron');
+  const tabs     = document.querySelectorAll('.tab');
+
+  tabs.forEach(tab => {
+    tab.addEventListener('click', () => {
+      tabs.forEach(t => t.classList.remove('active'));
+      tab.classList.add('active');
+      const f = tab.dataset.filter;
+
+      board.style.display    = '';
+      statsBar.style.display = '';
+      pipeline.style.display = '';
+      cronSec.style.display  = '';
+
+      board.dataset.filter = f;
+
+      if (f === 'waiting') {
+        board.style.display    = 'none';
+        statsBar.style.display = 'none';
+        pipeline.style.display = 'none';
+      } else if (f === 'all') {
+        board.dataset.filter = 'all';
+      } else if (f === 'done') {
+        cronSec.style.display = 'none';
+      } else {
+        cronSec.style.display = 'none';
+      }
+    });
+  });
+
+  /* AGENT SIDEBAR FILTER */
+  window.filterByAgent = function(agentId) {
+    document.querySelectorAll('.agent-item').forEach(el => el.classList.remove('active'));
+    event.currentTarget.classList.add('active');
+
+    const cards = document.querySelectorAll('.task-card');
+    cards.forEach(c => {
+      if (agentId === 'all' || !agentId) {
+        c.style.opacity = '1';
+        c.style.pointerEvents = '';
+      } else {
+        const match = c.dataset.agent === agentId;
+        c.style.opacity = match ? '1' : '0.25';
+        c.style.pointerEvents = match ? '' : 'none';
+      }
+    });
+  };
+
+  /* BRIDGE STATUS */
+  const bridgeEl  = document.getElementById('bridge-status');
+  const hasHelper = () => typeof window.openclawSendUserAction === 'function';
+  const hasIOS    = () => !!(window.webkit?.messageHandlers?.openclawCanvasA2UIAction);
+  const hasAndroid= () => !!(window.openclawCanvasA2UIAction?.postMessage);
+
+  bridgeEl.innerHTML = hasHelper()
+    ? "<span class='ok'>ready</span>"
+    : "<span class='bad'>not connected</span>  iOS=" + (hasIOS() ? 'yes' : 'no') + '  Android=' + (hasAndroid() ? 'yes' : 'no');
+
+  window.addEventListener('openclaw:a2ui-action-status', ev => {
+    const d = (ev && ev.detail) || {};
+    console.log('[openclaw] action status:', d);
+  });
+
+  /* CARD CLICK — handled dynamically by attachCardClick() on each load */
+})();
+</script>

@@ -1,0 +1,4 @@
+{
+  "note": "Pipeline concept removed - using simple queue.json for agent handoffs instead",
+  "tasks": []
+}

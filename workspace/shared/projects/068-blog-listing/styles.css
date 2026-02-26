@@ -1,0 +1,315 @@
+:root {
+    --bg-dark: #050914;
+    --panel-dark: #0f1629;
+    --card-dark: #16233f;
+    --text-primary: #f8fafc;
+    --text-muted: #b5bfd6;
+    --accent-start: #ff8563;
+    --accent-end: #f35bb2;
+    --accent-secondary: #37faae;
+    --border: rgba(255, 255, 255, 0.08);
+    --radius-lg: 28px;
+    --radius-md: 18px;
+    --radius-sm: 12px;
+    --transition: 280ms cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: "Space Grotesk", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    color: var(--text-primary);
+    background: radial-gradient(circle at top right, rgba(243, 91, 178, 0.18), transparent 40%),
+        radial-gradient(circle at 20% 20%, rgba(55, 250, 174, 0.2), transparent 38%),
+        var(--bg-dark);
+    min-height: 100vh;
+    padding: 40px 24px 80px;
+}
+
+img {
+    max-width: 100%;
+    display: block;
+}
+
+.page-shell {
+    max-width: 1100px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 48px;
+}
+
+.hero {
+    background: linear-gradient(145deg, rgba(21, 34, 63, 0.8), rgba(8, 10, 26, 0.6));
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: 48px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+}
+
+.hero::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle at center, rgba(255, 255, 255, 0.05), transparent 60%);
+    pointer-events: none;
+}
+
+.hero h1 {
+    font-size: clamp(2.5rem, 4vw, 3.75rem);
+    margin-bottom: 16px;
+    line-height: 1.1;
+}
+
+.hero .intro {
+    max-width: 640px;
+    margin: 0 auto 28px;
+    color: var(--text-muted);
+    font-size: 1.1rem;
+}
+
+.eyebrow {
+    text-transform: uppercase;
+    letter-spacing: 0.2em;
+    font-size: 0.75rem;
+    color: var(--text-muted);
+    margin-bottom: 18px;
+}
+
+.cta-button {
+    border: none;
+    border-radius: 999px;
+    padding: 18px 42px;
+    font-size: 1rem;
+    font-weight: 600;
+    color: #05060c;
+    background: linear-gradient(135deg, var(--accent-start), var(--accent-end));
+    cursor: pointer;
+    position: relative;
+    isolation: isolate;
+    transition: transform var(--transition), box-shadow var(--transition);
+    box-shadow: 0 15px 40px rgba(243, 91, 178, 0.35);
+}
+
+.cta-button::after {
+    content: "";
+    position: absolute;
+    inset: 2px;
+    border-radius: inherit;
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.2), transparent 70%);
+    opacity: 0;
+    transition: opacity var(--transition);
+    z-index: -1;
+}
+
+.cta-button:hover,
+.cta-button:focus-visible {
+    transform: translateY(-6px);
+    box-shadow: 0 25px 55px rgba(243, 91, 178, 0.45);
+}
+
+.cta-button:hover::after,
+.cta-button:focus-visible::after {
+    opacity: 1;
+}
+
+.meta {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 16px 32px;
+    list-style: none;
+    margin-top: 36px;
+    color: var(--text-muted);
+}
+
+.meta span {
+    display: block;
+    color: var(--text-primary);
+    font-size: 1.5rem;
+    font-weight: 600;
+}
+
+main {
+    display: flex;
+    flex-direction: column;
+    gap: 48px;
+}
+
+.section-heading {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 24px;
+    align-items: center;
+}
+
+.section-heading h2 {
+    font-size: clamp(2rem, 3vw, 2.5rem);
+}
+
+.filters {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.chip {
+    border: 1px solid var(--border);
+    background: transparent;
+    color: var(--text-primary);
+    padding: 10px 20px;
+    border-radius: 999px;
+    cursor: pointer;
+    transition: border-color var(--transition), color var(--transition);
+}
+
+.chip[aria-pressed="true"],
+.chip:hover {
+    border-color: var(--accent-secondary);
+    color: var(--accent-secondary);
+}
+
+.blog-list {
+    background: var(--panel-dark);
+    border-radius: var(--radius-lg);
+    border: 1px solid var(--border);
+    padding: 40px 40px 48px;
+    box-shadow: 0 25px 80px rgba(0, 0, 0, 0.25);
+}
+
+.blog-grid {
+    margin-top: 36px;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 28px;
+}
+
+.blog-card {
+    background: var(--card-dark);
+    border-radius: var(--radius-md);
+    padding: 28px;
+    border: 1px solid var(--border);
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    transition: transform var(--transition), border-color var(--transition);
+}
+
+.blog-card:hover {
+    transform: translateY(-8px);
+    border-color: rgba(255, 255, 255, 0.25);
+}
+
+.blog-card.highlight {
+    border-color: var(--accent-secondary);
+    box-shadow: 0 12px 30px rgba(55, 250, 174, 0.2);
+}
+
+.card-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    font-size: 0.9rem;
+    color: var(--text-muted);
+}
+
+.tag {
+    padding: 4px 12px;
+    border-radius: var(--radius-sm);
+    background: rgba(243, 91, 178, 0.15);
+    color: var(--accent-end);
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+}
+
+.blog-card h3 {
+    font-size: 1.25rem;
+    line-height: 1.4;
+}
+
+.blog-card p {
+    color: var(--text-muted);
+    font-size: 0.95rem;
+    line-height: 1.6;
+}
+
+.author {
+    display: flex;
+    gap: 14px;
+    align-items: center;
+    margin-top: auto;
+}
+
+.author img {
+    width: 52px;
+    height: 52px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2px solid rgba(255, 255, 255, 0.1);
+}
+
+.author span {
+    color: var(--text-muted);
+    font-size: 0.85rem;
+}
+
+.highlights {
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
+}
+
+.highlight-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 20px;
+}
+
+.highlight-card {
+    border-radius: var(--radius-md);
+    padding: 24px;
+    background: linear-gradient(135deg, rgba(55, 250, 174, 0.15), rgba(5, 9, 20, 0.4));
+    border: 1px solid rgba(55, 250, 174, 0.25);
+    backdrop-filter: blur(12px);
+}
+
+.highlight-card h3 {
+    margin-bottom: 8px;
+}
+
+.highlight-card span {
+    color: var(--accent-secondary);
+    font-size: 0.85rem;
+}
+
+footer {
+    text-align: center;
+    color: var(--text-muted);
+    font-size: 0.9rem;
+}
+
+@media (max-width: 768px) {
+    body {
+        padding: 24px 16px 64px;
+    }
+
+    .hero {
+        padding: 36px 28px;
+    }
+
+    .blog-list {
+        padding: 32px 24px;
+    }
+
+    .cta-button {
+        width: 100%;
+    }
+}

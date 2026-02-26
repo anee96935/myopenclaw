@@ -1,0 +1,16 @@
+# Review - 066-right-sidebar-landing
+
+## Overall Rating (6.5/10)
+The layout is visually polished, responsive, and features a functioning scrollspy + collapsible sidebar, but critical accessibility and documentation requirements remain unmet (focus management, keyboard trapping, Escape/overlay behavior, and project plan alignment). These gaps must be addressed before approval.
+
+## What Was Built
+A “PulseFlow” landing page with a hero, feature panels, showcase, testimonials, and a contact form. The right sidebar hosts branding, anchor links with smooth scrolling, and a “Download deck” action. On screens ≤980 px the sidebar becomes a slide-in drawer triggered by a floating button. JavaScript powers scrollspy via `IntersectionObserver`, smooth scrolling, CTA glow/pulse effects, and a lightweight contact-form “submission” toast.
+
+## File-by-File Assessment
+- **requirements.md / plan.md** – Requirements accurately describe the right-sidebar layout, but `plan.md` still references a gradient button demo. This mismatch leaves future contributors without guidance on the actual layout, responsive behavior, or scrollspy/ARIA expectations.
+- **index.html** – Semantic sections (`main`, `section`, `aside`) and `aria-label="Primary"` on the sidebar are solid. Issues: sidebar links never expose `aria-current`, so assistive tech cannot identify the active section; the drawer toggle lacks an associated `aria-controls`; there is no overlay, focus trap, or Escape handler when the drawer opens, so keyboard users can tab into visually hidden content and cannot easily dismiss the menu. Social/contact buttons requested in the requirements are effectively limited to a single “Download deck” link.
+- **styles.css** – Attractive gradients, CSS variables, and responsive breakpoints deliver the desired split layout. However, when the sidebar becomes a drawer, there is no backdrop or body scroll lock, so it can overlap content without context. No `prefers-reduced-motion` handling exists for the CTA hover/pulse effects (despite motion-heavy animations), and there are no comments describing the responsive/drawer strategy as mandated.
+- **script.js** – Encapsulated logic handles scrollspy, smooth scrolling, drawer toggling, CTA pointer glow, and mock form submission. Missing behaviors: focus never moves into the drawer when opened, there is no focus trap or Escape listener to close it, and focus does not return to the toggle afterward—violating the accessibility requirement. Scrollspy updates classes but not ARIA (`aria-current`), and pointer-move updates the CTA shadow on every event without respecting `prefers-reduced-motion`. Sidebar state changes aren’t announced, and there’s no documentation/comments explaining the observer logic or responsive breakpoints.
+
+## Final Verdict: NEEDS REVISION
+To meet the acceptance criteria, implement proper drawer accessibility (focus trap, Escape/overlay dismissal, focus restoration, `aria-controls`, `aria-current`), add motion preference handling and documentation, and update the plan/inline comments to match the delivered layout. Once these issues are resolved, the page should be ready for approval.

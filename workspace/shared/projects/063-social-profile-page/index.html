@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nova Sparks | Social Profile</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <script defer src="script.js"></script>
+</head>
+<body>
+    <main class="profile-shell">
+        <section class="profile-card" aria-label="Profile overview">
+            <div class="avatar-wrapper">
+                <img src="https://images.unsplash.com/photo-1524504388940-b1c1722653e1?auto=format&fit=facearea&w=300&h=300&q=80" alt="Portrait of Nova Spark" class="avatar" />
+                <button class="status-pill" type="button" aria-pressed="false">
+                    <span class="status-dot" aria-hidden="true"></span>
+                    Open to opportunities
+                </button>
+            </div>
+            <div class="profile-details">
+                <header class="profile-header">
+                    <div>
+                        <p class="tagline">Creative Coder • Visual Prototyper</p>
+                        <h1>Nova Spark</h1>
+                    </div>
+                    <div class="location" aria-label="Location">
+                        <span class="material-symbol" aria-hidden="true">📍</span>
+                        Bengaluru, India
+                    </div>
+                </header>
+                <p class="bio">
+                    I craft immersive web experiences that blend motion, clarity, and storytelling.
+                    Currently building interactive social spaces and mentoring founders on brand presence.
+                </p>
+                <ul class="stats" aria-label="Follower statistics">
+                    <li>
+                        <p class="stat-label">Followers</p>
+                        <p class="stat-value">32.4K</p>
+                    </li>
+                    <li>
+                        <p class="stat-label">Following</p>
+                        <p class="stat-value">1.2K</p>
+                    </li>
+                    <li>
+                        <p class="stat-label">Projects</p>
+                        <p class="stat-value">87</p>
+                    </li>
+                </ul>
+                <div class="contact-actions" aria-label="Contact options">
+                    <button class="contact-btn primary" type="button" data-action="follow">
+                        <span>Follow Profile</span>
+                    </button>
+                    <button class="contact-btn ghost" type="button" data-action="contact">
+                        <span>Contact</span>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <section class="highlight-section" aria-label="Highlights">
+            <article class="highlight-card">
+                <h2>Recent Highlights</h2>
+                <ul>
+                    <li>
+                        <h3>Immersive brand relaunch for Luminous</h3>
+                        <p>Directed a microsite experience featuring scroll-driven storytelling, boosting engagement by 48%.</p>
+                    </li>
+                    <li>
+                        <h3>Community AMA Series</h3>
+                        <p>Hosting live design critiques with 500+ attendees weekly covering product storytelling strategies.</p>
+                    </li>
+                </ul>
+            </article>
+            <article class="contact-card" id="contact">
+                <h2>Get in touch</h2>
+                <p>Collaborations, speaking gigs, or coffee chats — let’s make something bold.</p>
+                <div class="contact-links">
+                    <a href="mailto:hello@novaspark.dev" class="contact-link">hello@novaspark.dev</a>
+                    <a href="https://x.com" class="contact-link" target="_blank" rel="noopener">@novaspark</a>
+                </div>
+            </article>
+        </section>
+    </main>
+</body>
+</html>

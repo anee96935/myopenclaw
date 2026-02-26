@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Stories & Insights | Blog Listing</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <div class="background-accent" aria-hidden="true"></div>
+  <main class="page">
+    <header class="hero">
+      <p class="eyebrow">Project 067 · Nova Spark</p>
+      <h1>Stories shaping the creative web</h1>
+      <p class="subtitle">
+        A curated lineup of product notes, design experiments, and engineering learnings.
+        Each post includes a concise preview so you can dive into what matters faster.
+      </p>
+      <button class="cta-button" data-scroll-target="#posts" type="button">Explore Latest Posts</button>
+    </header>
+
+    <section class="filters" aria-label="Category filters">
+      <button class="chip is-active" data-filter="all" type="button">All</button>
+      <button class="chip" data-filter="design" type="button">Design</button>
+      <button class="chip" data-filter="engineering" type="button">Engineering</button>
+      <button class="chip" data-filter="product" type="button">Product</button>
+      <button class="chip" data-filter="culture" type="button">Culture</button>
+    </section>
+
+    <section id="posts" class="posts-grid" aria-label="Blog posts">
+      <article class="post-card" data-category="design">
+        <div class="post-media">
+          <img src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=800&q=80" alt="Abstract design sketch">
+        </div>
+        <div class="post-content">
+          <div class="post-meta">
+            <span class="tag">Design</span>
+            <span class="date">Aug 16, 2024</span>
+          </div>
+          <h2>Design systems that feel handcrafted</h2>
+          <p>
+            A look at blending modular tokens with intentional imperfections so components feel warm,
+            not sterile. Includes a downloadable checklist for calibrating typography and motion.
+          </p>
+          <div class="post-footer">
+            <div class="author">
+              <img src="https://i.pravatar.cc/64?img=32" alt="Author Maya Lee">
+              <div>
+                <strong>Maya Lee</strong>
+                <span>Lead Product Designer</span>
+              </div>
+            </div>
+            <button class="ghost-button" type="button">Read preview</button>
+          </div>
+        </div>
+      </article>
+
+      <article class="post-card" data-category="engineering">
+        <div class="post-media">
+          <img src="https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=800&q=80" alt="Code editor on screen">
+        </div>
+        <div class="post-content">
+          <div class="post-meta">
+            <span class="tag">Engineering</span>
+            <span class="date">Aug 04, 2024</span>
+          </div>
+          <h2>Shipping resilient front-end architectures</h2>
+          <p>
+            Strategies for handling edge cases, observability insights, and the progressive disclosure
+            patterns we use to keep bundle sizes lean without sacrificing polish.
+          </p>
+          <div class="post-footer">
+            <div class="author">
+              <img src="https://i.pravatar.cc/64?img=14" alt="Author Felix Ortiz">
+              <div>
+                <strong>Felix Ortiz</strong>
+                <span>Staff Engineer</span>
+              </div>
+            </div>
+            <button class="ghost-button" type="button">Read preview</button>
+          </div>
+        </div>
+      </article>
+
+      <article class="post-card" data-category="product">
+        <div class="post-media">
+          <img src="https://images.unsplash.com/photo-1529333166437-7750a6dd5a70?auto=format&fit=crop&w=800&q=80" alt="Sticky notes and storyboard">
+        </div>
+        <div class="post-content">
+          <div class="post-meta">
+            <span class="tag">Product</span>
+            <span class="date">Jul 28, 2024</span>
+          </div>
+          <h2>Measuring momentum in early feature launches</h2>
+          <p>
+            We break down the simple North Star dashboards that help our teams sense adoption faster
+            and make deliberate decisions during the first 14 days of a release.
+          </p>
+          <div class="post-footer">
+            <div class="author">
+              <img src="https://i.pravatar.cc/64?img=47" alt="Author Priya Chauhan">
+              <div>
+                <strong>Priya Chauhan</strong>
+                <span>Product Lead</span>
+              </div>
+            </div>
+            <button class="ghost-button" type="button">Read preview</button>
+          </div>
+        </div>
+      </article>
+
+      <article class="post-card" data-category="culture">
+        <div class="post-media">
+          <img src="https://images.unsplash.com/photo-1485217988980-11786ced9454?auto=format&fit=crop&w=800&q=80" alt="Team collaborating">
+        </div>
+        <div class="post-content">
+          <div class="post-meta">
+            <span class="tag">Culture</span>
+            <span class="date">Jul 15, 2024</span>
+          </div>
+          <h2>How we keep remote rituals genuinely human</h2>
+          <p>
+            From async show-and-tells to sonic postcards, here are the lightweight practices that keep
+            our distributed team connected without overwhelming calendars.
+          </p>
+          <div class="post-footer">
+            <div class="author">
+              <img src="https://i.pravatar.cc/64?img=9" alt="Author Samuel Green">
+              <div>
+                <strong>Samuel Green</strong>
+                <span>People Partner</span>
+              </div>
+            </div>
+            <button class="ghost-button" type="button">Read preview</button>
+          </div>
+        </div>
+      </article>
+
+      <article class="post-card" data-category="engineering">
+        <div class="post-media">
+          <img src="https://images.unsplash.com/photo-1517430816045-df4b7de11d1d?auto=format&fit=crop&w=800&q=80" alt="Server racks with neon lighting">
+        </div>
+        <div class="post-content">
+          <div class="post-meta">
+            <span class="tag">Engineering</span>
+            <span class="date">Jun 30, 2024</span>
+          </div>
+          <h2>Observability recipes for calm on-call weeks</h2>
+          <p>
+            Practical dashboards, alert budgets, and runbook snippets that help our rotating
+            on-call engineers keep latency spikes from escalating into incidents.
+          </p>
+          <div class="post-footer">
+            <div class="author">
+              <img src="https://i.pravatar.cc/64?img=55" alt="Author Hana Ito">
+              <div>
+                <strong>Hana Ito</strong>
+                <span>Platform Engineer</span>
+              </div>
+            </div>
+            <button class="ghost-button" type="button">Read preview</button>
+          </div>
+        </div>
+      </article>
+
+      <article class="post-card" data-category="product">
+        <div class="post-media">
+          <img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=800&q=80" alt="Notebook with sketches">
+        </div>
+        <div class="post-content">
+          <div class="post-meta">
+            <span class="tag">Product</span>
+            <span class="date">Jun 18, 2024</span>
+          </div>
+          <h2>Story-first roadmaps and why they work</h2>
+          <p>
+            We swapped rigid timelines for narrative-led roadmaps. Here is how that shift improved
+            stakeholder alignment and gave engineers space to propose alternatives early.
+          </p>
+          <div class="post-footer">
+            <div class="author">
+              <img src="https://i.pravatar.cc/64?img=3" alt="Author Aria Patel">
+              <div>
+                <strong>Aria Patel</strong>
+                <span>Group PM</span>
+              </div>
+            </div>
+            <button class="ghost-button" type="button">Read preview</button>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <section class="newsletter">
+      <div>
+        <p class="eyebrow">Stay in the loop</p>
+        <h3>Fresh posts in your inbox every other Friday</h3>
+        <p>Subscribe to receive quick summaries, behind-the-scenes notes, and reading lists.</p>
+      </div>
+      <form class="newsletter-form" action="#" aria-label="newsletter signup">
+        <label class="sr-only" for="newsletter-email">Email address</label>
+        <input id="newsletter-email" type="email" name="email" placeholder="you@example.com" required>
+        <button type="submit">Notify me</button>
+      </form>
+    </section>
+  </main>
+
+  <footer class="page-footer">
+    <p>© 2024 Nova Spark Studio · Crafted for project 067-blog-listing.</p>
+  </footer>
+</body>
+</html>

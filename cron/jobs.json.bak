@@ -1,0 +1,65 @@
+{
+  "version": 1,
+  "jobs": [
+    {
+      "id": "b1916003-02a3-4021-91e6-fb95b477b55c",
+      "name": "Evening Greeting - 5 PM",
+      "enabled": false,
+      "createdAtMs": 1770900852185,
+      "updatedAtMs": 1771501411368,
+      "schedule": {
+        "kind": "cron",
+        "expr": "0 17 * * *",
+        "tz": "Asia/Kolkata"
+      },
+      "sessionTarget": "isolated",
+      "wakeMode": "now",
+      "payload": {
+        "kind": "agentTurn",
+        "message": "Hello good night"
+      },
+      "delivery": {
+        "mode": "announce",
+        "channel": "telegram",
+        "to": "6525400162"
+      },
+      "state": {
+        "lastRunAtMs": 1771500600031,
+        "lastStatus": "ok",
+        "lastDurationMs": 8896,
+        "consecutiveErrors": 0
+      }
+    },
+    {
+      "id": "b252edc5-f496-4688-add5-8ff4783f9164",
+      "agentId": "cricket",
+      "name": "Evening Tech News - 9 PM",
+      "enabled": false,
+      "createdAtMs": 1770900861818,
+      "updatedAtMs": 1771482505132,
+      "schedule": {
+        "kind": "cron",
+        "expr": "0 21 * * *",
+        "tz": "Asia/Kolkata"
+      },
+      "sessionTarget": "isolated",
+      "wakeMode": "now",
+      "payload": {
+        "kind": "agentTurn",
+        "message": "Use the google-search skill to find the latest technology news. Select exactly the top 5 most trending stories and format as a numbered list with headlines only."
+      },
+      "delivery": {
+        "mode": "announce",
+        "channel": "telegram",
+        "to": "6525400162"
+      },
+      "state": {
+        "lastRunAtMs": 1771481820711,
+        "lastStatus": "error",
+        "lastDurationMs": 600042,
+        "consecutiveErrors": 1,
+        "lastError": "Error: cron: job execution timed out"
+      }
+    }
+  ]
+}

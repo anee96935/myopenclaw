@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nova Spark · Profile</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <script defer src="script.js"></script>
+</head>
+<body>
+    <div class="app-shell">
+        <main class="profile-card" aria-labelledby="profile-heading">
+            <header class="profile-header">
+                <div class="avatar-wrap" aria-hidden="true">
+                    <img src="https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=640&q=80" alt="Portrait of Nova Spark" class="avatar">
+                </div>
+                <div class="identity">
+                    <p class="role-tag">Product Designer · Frontend Engineer</p>
+                    <h1 id="profile-heading">Nova Spark</h1>
+                    <p class="location">📍 Bangalore, India · UTC+5:30</p>
+                    <p class="tagline">Designing joyful digital experiences with a curious mind and a love for refined details.</p>
+                    <button class="contact-button" data-scroll-target="#contact" type="button">
+                        <span>Contact Nova</span>
+                        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                            <path d="M5 12h14M13 6l6 6-6 6" />
+                        </svg>
+                    </button>
+                </div>
+            </header>
+
+            <section class="highlights" aria-label="At a glance">
+                <article>
+                    <p class="label">Experience</p>
+                    <p class="value">8+ Years</p>
+                    <p class="detail">UX, prototyping, creative coding</p>
+                </article>
+                <article>
+                    <p class="label">Focus Areas</p>
+                    <p class="value">Fintech · Wellness · AI</p>
+                    <p class="detail">Trusted by 20+ global teams</p>
+                </article>
+                <article>
+                    <p class="label">Currently</p>
+                    <p class="value">Freelance</p>
+                    <p class="detail">Open for remote/hybrid roles</p>
+                </article>
+            </section>
+
+            <section class="bio" aria-label="Biography">
+                <h2>About Nova</h2>
+                <p>
+                    Nova blends systems thinking with playful experimentation to craft interfaces that feel effortless and alive. She has led design-to-code initiatives for
+                    fintech platforms, wellness apps, and AI copilots, ensuring every interaction is accessible, inclusive, and delightful.
+                </p>
+                <p>
+                    Off the clock, Nova curates community design jams, illustrates sci-fi scenes, and contributes to open-source design tokens. Her toolkit spans Figma, Webflow,
+                    React, and motion tools that make pixels dance.
+                </p>
+            </section>
+
+            <section class="details-grid" aria-label="Skills and tools">
+                <article>
+                    <h3>Expertise</h3>
+                    <ul>
+                        <li>Design systems &amp; guidelines</li>
+                        <li>Prototyping with Framer &amp; After Effects</li>
+                        <li>Inclusive UX research</li>
+                        <li>Creative front-end development</li>
+                    </ul>
+                </article>
+                <article>
+                    <h3>Toolkit</h3>
+                    <ul>
+                        <li>Figma, FigJam, Webflow</li>
+                        <li>React, TypeScript, GSAP</li>
+                        <li>Blender &amp; Cinema 4D</li>
+                        <li>Notion, Linear, Superhuman</li>
+                    </ul>
+                </article>
+                <article>
+                    <h3>Values</h3>
+                    <ul>
+                        <li>Design with empathy</li>
+                        <li>Prototype relentlessly</li>
+                        <li>Measure impact</li>
+                        <li>Ship with curiosity</li>
+                    </ul>
+                </article>
+            </section>
+
+            <section id="contact" class="contact" aria-labelledby="contact-heading">
+                <div>
+                    <p class="section-label">Lets build together</p>
+                    <h2 id="contact-heading">Contact &amp; Booking</h2>
+                    <p>Available for design leadership, product sprints, and embedded collaborations.</p>
+                </div>
+                <div class="contact-cards">
+                    <article>
+                        <p class="label">Email</p>
+                        <p class="value">hello@novaspark.design</p>
+                        <button class="ghost-button" type="button" data-copy-target="hello@novaspark.design">Copy email</button>
+                    </article>
+                    <article>
+                        <p class="label">Phone</p>
+                        <p class="value">+91 80 5555 9876</p>
+                        <p class="detail">MonFri · 10:0018:00 IST</p>
+                    </article>
+                    <article>
+                        <p class="label">Studio</p>
+                        <p class="value">Indiranagar, Bangalore</p>
+                        <p class="detail">Open for drop-ins by appointment</p>
+                    </article>
+                </div>
+                <ul class="social-links">
+                    <li><a href="https://dribbble.com" target="_blank" rel="noreferrer">Dribbble</a></li>
+                    <li><a href="https://behance.net" target="_blank" rel="noreferrer">Behance</a></li>
+                    <li><a href="https://www.linkedin.com" target="_blank" rel="noreferrer">LinkedIn</a></li>
+                    <li><a href="https://x.com" target="_blank" rel="noreferrer">X / Twitter</a></li>
+                </ul>
+            </section>
+        </main>
+    </div>
+
+    <template id="toast-template">
+        <div class="toast" role="status" aria-live="polite"></div>
+    </template>
+</body>
+</html>

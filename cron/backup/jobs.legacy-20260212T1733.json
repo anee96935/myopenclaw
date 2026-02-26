@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "jobs": [
+    {
+      "name": "Tech News Updates",
+      "schedule": "*/1 * * * *",
+      "timezone": "Asia/Kolkata",
+      "command": "openclaw agent --agent cricket --message \"Use the google-search skill to find the latest technology news. Select exactly the top 5 most trending stories. Send a numbered list of these 5 items to Slack.\" --channel slack --to U0AEAAWLG02 --deliver",
+      "enabled": true,
+      "state": {}
+    }
+  ]
+}

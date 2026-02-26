@@ -1,0 +1,8 @@
+{
+  "defaultRssUrl": "",
+  "maxTweetLength": 280,
+  "includeHashtags": false,
+  "defaultHashtags": [],
+  "delayBetweenPosts": 5,
+  "maxItemsPerRun": 10
+}

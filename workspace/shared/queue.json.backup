@@ -1,0 +1,85 @@
+[
+    {
+        "id":  "msg-main-contact-20260217171641",
+        "project_id":  "010-contact-form",
+        "timestamp":  "2026-02-17T17:16:41Z",
+        "to":  "coordinator",
+        "from":  "main",
+        "status":  "completed",
+        "content":  "User requests: Create a simple contact form with fields for name, email, password, and message. Include form validation and responsive design."
+    },
+    {
+        "id":  "msg-main-login-20260217173130",
+        "project_id":  "011-login-form",
+        "timestamp":  "2026-02-17T17:31:30Z",
+        "to":  "coordinator",
+        "from":  "main",
+        "status":  "completed",
+        "content":  "User requests: Create a login form with email/username and password fields, client-side validation, and responsive styling."
+    },
+    {
+        "id":  "msg-main-registration-20260217175720",
+        "project_id":  "012-registration-form",
+        "timestamp":  "2026-02-17T17:57:20Z",
+        "to":  "coordinator",
+        "from":  "main",
+        "status":  "completed",
+        "content":  "User requests: Create a responsive registration form collecting name, email, password, and confirm password with basic validation."
+    },
+    {
+        "id":  "msg-main-login2-20260217182210",
+        "project_id":  "013-login-form",
+        "timestamp":  "2026-02-17T18:22:10Z",
+        "to":  "coordinator",
+        "from":  "main",
+        "status":  "completed",
+        "content":  "User reiterates: Create the project login form with email/username + password inputs, validation, and responsive layout."
+    },
+    {
+        "id":  "msg-main-registration2-20260218110100",
+        "project_id":  "014-registration-form",
+        "timestamp":  "2026-02-18T06:01:00Z",
+        "to":  "coordinator",
+        "from":  "main",
+        "status":  "completed",
+        "content":  "User reiterates: Create the registration form project with name, email, password, confirm password fields, client-side validation, and responsive styling."
+    },
+    {
+        "id":  "msg-planner-010-vpu9dmb8",
+        "project_id":  "010-contact-form",
+        "timestamp":  "2026-02-18T06:22:05.147Z",
+        "to":  "coder",
+        "from":  "planner",
+        "status":  "pending",
+        "type":  "assignment",
+        "content":  "Plan ready for project 010-contact-form. See projects/010-contact-form/plan.md"
+    },
+    {
+        "id":  "msg-planner-013-cni8f4lx",
+        "project_id":  "013-login-form",
+        "timestamp":  "2026-02-18T06:26:53.349Z",
+        "to":  "coder",
+        "from":  "planner",
+        "status":  "pending",
+        "type":  "assignment",
+        "content":  "Plan ready for project 013-login-form. See projects/013-login-form/plan.md"
+    },
+    {
+        "id":  "msg-014-registration-request",
+        "from":  "coordinator",
+        "to":  "planner",
+        "project_id":  "014-registration-form",
+        "timestamp":  "2026-02-18T06:29:55.0395322Z",
+        "content":  "Please create a plan for a responsive registration form with name, email, password, and confirm password fields including client-side validation and modern styling.",
+        "status":  "pending"
+    },
+    {
+        "id":  "msg-015-contact-request",
+        "from":  "coordinator",
+        "to":  "planner",
+        "project_id":  "015-contact-form",
+        "timestamp":  "2026-02-18T06:29:55.0395322Z",
+        "content":  "Please create a plan for a responsive contact form with name, email, password, and message fields, including client-side validation and modern styling.",
+        "status":  "pending"
+    }
+]

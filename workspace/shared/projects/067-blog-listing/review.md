@@ -1,0 +1,16 @@
+# Review - 067-blog-listing
+
+## Overall Rating (6/10)
+Attractive layout, semantic structure, and basic filtering/preview interactions are in place, but several core requirements are still unmet (insufficient number of posts, no pagination/load-more control, missing reading-time metadata, no lazy-loading, and accessibility gaps in filters/toast messaging). These issues must be resolved before approval.
+
+## What Was Built
+A dark-themed “Stories & Insights” listing page with a hero, category chips, six post cards, and a newsletter sign-up. Each card includes an image, category tag, date, title, preview paragraph, author avatar, and a “Read preview” button. JavaScript handles chip filtering, smooth scrolling from the hero CTA, and a toast that surfaces the selected preview text.
+
+## File-by-File Assessment
+- **requirements.md / plan.md** – Requirements explicitly call for ≥9 posts, pagination or load-more UI, lazy-loaded responsive images, and commentary documenting layout strategy. `plan.md` still describes a single gradient button demo, offering no guidance on the delivered blog grid or responsive approach.
+- **index.html** – Semantic sections and accessible labels (`aria-label` on filters, `sr-only` email label) are solid, but several requirement gaps remain: only six posts are rendered (needs at least nine); there is no pagination/load-more component, so acceptance criteria are not met; metadata omits reading-time information, and images lack `loading="lazy"`/dimension attributes required for performance. Filter chips do not expose `aria-pressed` or announce active states, so keyboard/screen-reader users can’t track filters. Toast feedback lacks `role="status"`/`aria-live` to announce preview text.
+- **styles.css** – Uses CSS custom properties and responsive grid columns, satisfying most layout requirements, but there’s no mention of the three breakpoint targets (desktop 3-col / tablet 2-col / mobile 1-col) and no comments explaining the strategy as requested. Theme readiness is partial (variables exist) but no toggle or documentation explains how to switch modes. Buttons include hover/focus treatments, yet active pagination styles are absent because there is no pagination control.
+- **script.js** – Modular `DOMContentLoaded` setup with filter logic and toast helper, but filtering simply hides cards with `display: none` (no aria-live announcement), chips don’t set `aria-pressed`, and the toast is purely visual. Images are loaded immediately (no lazy loading hook), and there’s no code for pagination or load-more interactions. Comments describing filtering or toast behavior are also missing despite requirement to document logic.
+
+## Final Verdict: NEEDS REVISION
+Add at least three more posts to reach nine total, implement a pagination or “Load More” control with keyboard/aria support, include reading-time metadata, lazy-load and size images for performance, and address accessibility gaps (aria-pressed chips, aria-live toast, documentation). Update `plan.md`/inline comments to reflect the actual blog layout and responsive approach. After those changes, the page should meet the spec.

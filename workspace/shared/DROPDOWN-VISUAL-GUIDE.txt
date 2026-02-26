@@ -1,0 +1,127 @@
+================================================================================
+                    GATEWAY AGENT DROPDOWN - VISUAL GUIDE
+================================================================================
+
+ STEP 1: Open Gateway in Browser
+ --------------------------------
+    URL: http://localhost:18789
+
+
+ STEP 2: The Gateway Interface Looks Like This:
+ -----------------------------------------------
+
+    ┌────────────────────────────────────────────────────────────────┐
+    │  OpenClaw Gateway    [Health: OK]     agent:main:main [▼]  ⚙  │
+    │                                        ^^^^^^^^^^^^^^^^^^^     │
+    │                                        CLICK HERE!             │
+    ├────────────────────────────────────────────────────────────────┤
+    │                                                                │
+    │  Chat                                                          │
+    │  ────                                                          │
+    │                                                                │
+    │  Type your message here...                                     │
+    │                                                                │
+    └────────────────────────────────────────────────────────────────┘
+
+
+ STEP 3: When You Click the Dropdown, You See:
+ ----------------------------------------------
+
+    ┌────────────────────────────────────────────────────────────────┐
+    │  OpenClaw Gateway    [Health: OK]     agent:main:main [▲]  ⚙  │
+    │                                        ┌─────────────────────┐ │
+    │                                        │ agent:main:main     │ │
+    │                                        │ agent:coordinator:..│ │
+    │  Chat                                  │ agent:planner:...   │ │
+    │  ────                                  │ agent:coder:coder   │ │
+    │                                        │ agent:analyst:...   │ │
+    │  Type your message here...             │ agent:reviewer:...  │ │
+    │                                        └─────────────────────┘ │
+    └────────────────────────────────────────────────────────────────┘
+
+
+ STEP 4: Select Any Agent
+ -------------------------
+    Click on any agent from the list (e.g., coordinator, planner, etc.)
+    The dropdown will close and that agent becomes active!
+
+
+ YOUR 6 AVAILABLE AGENTS:
+ ========================
+
+    1. agent:main:main          - General purpose agent
+    2. agent:coordinator:...    - Task coordinator
+    3. agent:planner:planner    - Architecture planner
+    4. agent:coder:coder        - Code implementer  
+    5. agent:analyst:analyst    - Code analyst
+    6. agent:reviewer:reviewer  - Quality reviewer
+
+
+ AUTOMATED WORKFLOW (No Manual Switching Needed!):
+ ==================================================
+
+    Instead of manually switching agents, you can use the automated workflow:
+
+    Option A: Add Task & Auto-Process
+    ----------------------------------
+    .\workspace\shared\add-task.ps1 -Task "Create a todo app" -AutoProcess
+
+    Option B: Background Auto-Router
+    ---------------------------------
+    .\workspace\shared\auto-router.ps1
+
+        This monitors the queue and automatically routes tasks through:
+        Coordinator → Planner → Coder → Analyst → Reviewer
+
+
+ VERIFY ALL AGENTS:
+ ==================
+
+    Test that all 6 agents are working:
+    
+    .\workspace\shared\test-all-agents.ps1
+
+    This will check each agent's connectivity and status.
+
+
+ LIST DROPDOWN AGENTS:
+ =====================
+
+    See all configured agents:
+    
+    .\workspace\shared\list-dropdown-agents.ps1
+
+
+ TROUBLESHOOTING:
+ ================
+
+    ❌ Dropdown Not Showing?
+       → Hard refresh browser: Ctrl + Shift + R
+       → Restart gateway: openclaw gateway --local
+       → Clear browser cache
+
+    ❌ Missing Agents?
+       → Check openclaw.json configuration
+       → Run: .\workspace\shared\list-dropdown-agents.ps1
+
+    ❌ Gateway Not Running?
+       → Start it: openclaw gateway --local
+       → Or run: .\gateway.cmd
+
+
+ QUICK START:
+ ============
+
+    # Start Gateway
+    openclaw gateway --local
+
+    # Open Browser
+    http://localhost:18789
+
+    # Click dropdown (TOP RIGHT)
+    # Select any of 6 agents!
+
+
+================================================================================
+                              READY TO GO!
+================================================================================

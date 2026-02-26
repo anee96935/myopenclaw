@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>PulseFlow • Modern Experience Hub</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+    <script src="script.js" defer></script>
+</head>
+<body>
+    <button class="sidebar-toggle" aria-label="Toggle navigation" aria-expanded="false">
+        <span></span>
+        <span></span>
+    </button>
+
+    <div class="app-shell">
+        <main class="main-content">
+            <header class="hero" id="hero" data-section="hero">
+                <p class="eyebrow">Experience-forward platform</p>
+                <h1>Build immersive journeys that feel effortless.</h1>
+                <p class="hero-copy">
+                    PulseFlow helps modern teams orchestrate personalized onboarding, launch campaigns, and live product stories that feel cohesive across every touchpoint.
+                </p>
+                <div class="hero-cta">
+                    <button class="cta-button" type="button">Get Started</button>
+                    <span class="cta-note">No credit card required • Launch-ready in minutes</span>
+                </div>
+                <div class="hero-stats">
+                    <div class="stat">
+                        <p class="stat-value">42%</p>
+                        <p class="stat-label">Higher engagement</p>
+                    </div>
+                    <div class="stat">
+                        <p class="stat-value">120+</p>
+                        <p class="stat-label">Enterprise teams</p>
+                    </div>
+                    <div class="stat">
+                        <p class="stat-value">24/7</p>
+                        <p class="stat-label">Guided analytics</p>
+                    </div>
+                </div>
+            </header>
+
+            <section id="features" class="panel" data-section="features">
+                <div class="panel-head">
+                    <h2>Adaptive tooling for every launch moment.</h2>
+                    <p>Control layouts, trigger data-driven stories, and choreograph rollout states from a single canvas.</p>
+                </div>
+                <div class="feature-grid">
+                    <article class="feature-card">
+                        <h3>Right-now insights</h3>
+                        <p>Live dashboards surface journey health, drop-off points, and recommendations without leaving the page.</p>
+                    </article>
+                    <article class="feature-card">
+                        <h3>Composable sections</h3>
+                        <p>Drag, remix, and publish modular stories that adapt instantly to device, theme, or persona.</p>
+                    </article>
+                    <article class="feature-card">
+                        <h3>Guided automation</h3>
+                        <p>Create rules that nudge visitors, launch tours, or suggest next steps depending on intent signals.</p>
+                    </article>
+                </div>
+            </section>
+
+            <section id="showcase" class="panel showcase" data-section="showcase">
+                <div class="panel-head">
+                    <h2>Launch moments designed to impress.</h2>
+                    <p>Preview a few of the immersive layouts teams ship with PulseFlow.</p>
+                </div>
+                <div class="showcase-grid">
+                    <div class="showcase-card">
+                        <p class="tag">Campaign</p>
+                        <h3>Product drop spotlight</h3>
+                        <p>Blend motion, 3D content, and contextual CTAs.</p>
+                    </div>
+                    <div class="showcase-card">
+                        <p class="tag">Onboarding</p>
+                        <h3>Guided playbooks</h3>
+                        <p>Step-by-step walkthroughs that adapt in real time.</p>
+                    </div>
+                    <div class="showcase-card">
+                        <p class="tag">Community</p>
+                        <h3>Interactive hubs</h3>
+                        <p>Surface live conversations, events, and resource playlists.</p>
+                    </div>
+                </div>
+            </section>
+
+            <section id="testimonials" class="panel testimonials" data-section="testimonials">
+                <div class="panel-head">
+                    <h2>Trusted by teams shipping bold experiences.</h2>
+                </div>
+                <div class="testimonial-grid">
+                    <figure>
+                        <blockquote>
+                            “PulseFlow’s right-sidebar navigation let us keep critical actions visible without cluttering the story.”
+                        </blockquote>
+                        <figcaption>Alex Morgan • Experience Lead, Lumos</figcaption>
+                    </figure>
+                    <figure>
+                        <blockquote>
+                            “Our launch readiness time dropped from weeks to days. Everything is orchestrated from one live canvas.”
+                        </blockquote>
+                        <figcaption>Zuri Patel • Head of Product, Northwind</figcaption>
+                    </figure>
+                </div>
+            </section>
+
+            <section id="contact" class="panel contact" data-section="contact">
+                <div class="panel-head">
+                    <h2>Ready to architect your next right-sidebar journey?</h2>
+                    <p>Tell us about your upcoming launch and we’ll map the experience with you.</p>
+                </div>
+                <form class="contact-form">
+                    <label>
+                        <span>Name</span>
+                        <input type="text" name="name" placeholder="Jordan Carter" required />
+                    </label>
+                    <label>
+                        <span>Work email</span>
+                        <input type="email" name="email" placeholder="you@team.com" required />
+                    </label>
+                    <label>
+                        <span>Project focus</span>
+                        <textarea name="message" rows="4" placeholder="Tell us about the experience you’re crafting..."></textarea>
+                    </label>
+                    <button type="submit" class="form-button">Send blueprint</button>
+                </form>
+            </section>
+        </main>
+
+        <aside class="sidebar" aria-label="Primary">
+            <div class="brand">
+                <div class="logo-circle">PF</div>
+                <div>
+                    <p class="brand-name">PulseFlow</p>
+                    <p class="brand-tag">Experience cloud</p>
+                </div>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="#hero" data-target="hero" class="active">Hero</a></li>
+                    <li><a href="#features" data-target="features">Features</a></li>
+                    <li><a href="#showcase" data-target="showcase">Showcase</a></li>
+                    <li><a href="#testimonials" data-target="testimonials">Voices</a></li>
+                    <li><a href="#contact" data-target="contact">Contact</a></li>
+                </ul>
+            </nav>
+            <div class="sidebar-actions">
+                <p>Evolving roadmap drops weekly.</p>
+                <a class="sidebar-link" href="#" role="button">Download deck</a>
+            </div>
+        </aside>
+    </div>
+</body>
+</html>

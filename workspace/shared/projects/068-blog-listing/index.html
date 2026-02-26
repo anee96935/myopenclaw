@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Curated Blog Listing</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css" />
+    <script src="script.js" defer></script>
+</head>
+<body>
+    <div class="page-shell">
+        <header class="hero">
+            <p class="eyebrow">Featured · Insightful · Fresh</p>
+            <h1>Discover stories crafted for curious minds</h1>
+            <p class="intro">From deep-dive strategy to front-line product notes, explore the latest thinking from our editorial team in one, beautiful listing.</p>
+            <button id="ctaButton" class="cta-button">Create a blog listing page</button>
+            <ul class="meta">
+                <li><span>42</span> long-form essays</li>
+                <li><span>10</span> expert contributors</li>
+                <li><span>Weekly</span> publishing cadence</li>
+            </ul>
+        </header>
+
+        <main>
+            <section id="blog-list" class="blog-list">
+                <div class="section-heading">
+                    <div>
+                        <p class="eyebrow">Latest posts</p>
+                        <h2>Browse the editorial stream</h2>
+                    </div>
+                    <div class="filters">
+                        <button class="chip" aria-pressed="true">All</button>
+                        <button class="chip">Strategy</button>
+                        <button class="chip">Product</button>
+                        <button class="chip">Culture</button>
+                    </div>
+                </div>
+
+                <div class="blog-grid">
+                    <article class="blog-card">
+                        <div class="card-top">
+                            <span class="tag">Strategy</span>
+                            <time datetime="2024-07-01">Jul 1, 2024</time>
+                        </div>
+                        <h3>Designing resilient roadmaps in volatile markets</h3>
+                        <p>Learn the frameworks our leadership team uses to navigate uncertainty while keeping teams aligned and inspired.</p>
+                        <div class="author">
+                            <img src="https://images.unsplash.com/photo-1504593811423-6dd665756598?auto=format&fit=crop&w=80&q=80" alt="Portrait of author" />
+                            <div>
+                                <strong>Priya Deshmukh</strong>
+                                <span>Chief of Staff</span>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="blog-card">
+                        <div class="card-top">
+                            <span class="tag">Product</span>
+                            <time datetime="2024-06-28">Jun 28, 2024</time>
+                        </div>
+                        <h3>Five micro-interactions that delight power users</h3>
+                        <p>A breakdown of the subtle interactions elevating our latest release, including motion timing, affordances, and polish.</p>
+                        <div class="author">
+                            <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=80&q=80" alt="Portrait of author" />
+                            <div>
+                                <strong>Marcus Alvarado</strong>
+                                <span>Product Design Lead</span>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="blog-card">
+                        <div class="card-top">
+                            <span class="tag">Culture</span>
+                            <time datetime="2024-06-25">Jun 25, 2024</time>
+                        </div>
+                        <h3>Practicing mindful retros that unlock honest feedback</h3>
+                        <p>Practical rituals and prompts for facilitators who want retrospectives that feel safe, constructive, and energizing.</p>
+                        <div class="author">
+                            <img src="https://images.unsplash.com/photo-1524504388940-b1c1722653e1?auto=format&fit=crop&w=80&q=80" alt="Portrait of author" />
+                            <div>
+                                <strong>Leah Kim</strong>
+                                <span>People Operations</span>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="blog-card">
+                        <div class="card-top">
+                            <span class="tag">Engineering</span>
+                            <time datetime="2024-06-20">Jun 20, 2024</time>
+                        </div>
+                        <h3>Shipping faster with guardrails: a developer playbook</h3>
+                        <p>How our teams balance experimentation with stability using progressive rollouts, observability, and tooling.</p>
+                        <div class="author">
+                            <img src="https://images.unsplash.com/photo-1544723795-3fb6469f5b39?auto=format&fit=crop&w=80&q=80" alt="Portrait of author" />
+                            <div>
+                                <strong>Nathan Cole</strong>
+                                <span>Principal Engineer</span>
+                            </div>
+                        </div>
+                    </article>
+                </div>
+            </section>
+
+            <section class="highlights">
+                <div class="section-heading">
+                    <div>
+                        <p class="eyebrow">Trending themes</p>
+                        <h2>Collections the community loves</h2>
+                    </div>
+                </div>
+                <div class="highlight-grid">
+                    <div class="highlight-card">
+                        <h3>Leadership Loops</h3>
+                        <p>Guides on keeping multi-disciplinary teams aligned through change.</p>
+                        <span>12 articles</span>
+                    </div>
+                    <div class="highlight-card">
+                        <h3>Design Systems</h3>
+                        <p>Practical learnings from scaling tokens, kits, and governance.</p>
+                        <span>9 articles</span>
+                    </div>
+                    <div class="highlight-card">
+                        <h3>AI at Work</h3>
+                        <p>How we integrate responsible AI practices into operations.</p>
+                        <span>6 articles</span>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <footer>
+            <p>© 2024 Insight Studio · Crafted for curious builders.</p>
+        </footer>
+    </div>
+</body>
+</html>

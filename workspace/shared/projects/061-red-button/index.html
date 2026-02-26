@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>061 · Red Button Delivery</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="hero">
+        <p class="eyebrow">Slack DM · Project 061-red-button</p>
+        <h1>Delivering the perfect red button</h1>
+        <p class="intro">
+          Center stage, responsive, and glowing with a rich gradient finish. Tap the
+          button to acknowledge the request and watch the interaction log come to
+          life.
+        </p>
+      </header>
+
+      <main class="canvas" aria-live="polite">
+        <div class="button-stage">
+          <div class="stage-halo" aria-hidden="true"></div>
+          <button id="requestButton" class="request-button" type="button">
+            <span class="button-label">Create a button with red background color</span>
+          </button>
+          <p class="helper-text">
+            Built per request: red-focused gradient, hover lift, subtle glow.
+          </p>
+        </div>
+
+        <section class="panel" aria-label="Interaction log">
+          <h2>Interaction log</h2>
+          <p id="interactionStatus">Button ready. Click to log activity.</p>
+          <div class="log-meta">
+            <div>
+              <span class="meta-label">Hover effect</span>
+              <span class="meta-value">Enabled</span>
+            </div>
+            <div>
+              <span class="meta-label">Click feedback</span>
+              <span class="meta-value">Interactive pulse + timestamp</span>
+            </div>
+            <div>
+              <span class="meta-label">Layout</span>
+              <span class="meta-value">Responsive + centered</span>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <script src="script.js" defer></script>
+  </body>
+</html>
